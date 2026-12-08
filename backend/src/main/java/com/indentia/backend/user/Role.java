@@ -5,13 +5,13 @@ package com.indentia.backend.user;
  * only requires a new constant here (no database migration).
  */
 public enum Role {
-	ADMIN,
-	USER,
-	APPROVER,
-	STORE_KEEPER;
+    ADMIN,
+    USER,
+    APPROVER,
+    STORE_KEEPER;
 
-	/** Spring Security authority name, e.g. {@code ROLE_ADMIN}. */
-	public String authority() {
-		return "ROLE_" + name();
-	}
+    /** Spring Security authority name, e.g. {@code ROLE_ADMIN}. */
+    public String authority() {
+        return "ROLE_" + name();
+    }
 }

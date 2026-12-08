@@ -8,8 +8,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 @ConfigurationPropertiesScan
 public class IndentiaApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(IndentiaApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(IndentiaApplication.class, args);
+    }
 }

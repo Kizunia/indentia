@@ -1,6 +1,5 @@
 package com.indentia.backend.security;
 
-import com.indentia.backend.config.CorsProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -21,6 +20,8 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import com.indentia.backend.config.CorsProperties;
+
 /**
  * Stateless JWT security. Depends only on {@link UserDetailsService} and
  * {@link PasswordEncoder}, so user storage can change freely.
@@ -29,65 +30,69 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @EnableMethodSecurity
 class SecurityConfig {
 
-	@Bean
-	SecurityFilterChain securityFilterChain(HttpSecurity http, ProblemDetailSecurityHandler errorHandler)
-			throws Exception {
-		http
-				.csrf(csrf -> csrf.disable())
-				.cors(Customizer.withDefaults())
-				.sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-				.httpBasic(basic -> basic.disable())
-				.formLogin(form -> form.disable())
-				.authorizeHttpRequests(auth -> auth
-						.requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
-						.requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
-						.requestMatchers("/error").permitAll()
-						.requestMatchers("/api/admin/**", "/api/demo/admin").hasRole("ADMIN")
-						.requestMatchers("/api/demo/approver").hasAnyRole("APPROVER", "ADMIN")
-						.requestMatchers("/api/demo/store").hasAnyRole("STORE_KEEPER", "ADMIN")
-						.anyRequest().authenticated())
-				.oauth2ResourceServer(oauth -> oauth
-						.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter()))
-						.authenticationEntryPoint(errorHandler)
-						.accessDeniedHandler(errorHandler))
-				.exceptionHandling(ex -> ex
-						.authenticationEntryPoint(errorHandler)
-						.accessDeniedHandler(errorHandler));
-		return http.build();
-	}
+    @Bean
+    SecurityFilterChain securityFilterChain(HttpSecurity http, ProblemDetailSecurityHandler errorHandler)
+            throws Exception {
+        http.csrf(csrf -> csrf.disable())
+                .cors(Customizer.withDefaults())
+                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .httpBasic(basic -> basic.disable())
+                .formLogin(form -> form.disable())
+                .authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.POST, "/api/auth/login")
+                        .permitAll()
+                        .requestMatchers("/actuator/health", "/actuator/health/**")
+                        .permitAll()
+                        .requestMatchers("/error")
+                        .permitAll()
+                        .requestMatchers("/api/admin/**", "/api/demo/admin")
+                        .hasRole("ADMIN")
+                        .requestMatchers("/api/demo/approver")
+                        .hasAnyRole("APPROVER", "ADMIN")
+                        .requestMatchers("/api/demo/store")
+                        .hasAnyRole("STORE_KEEPER", "ADMIN")
+                        .anyRequest()
+                        .authenticated())
+                .oauth2ResourceServer(
+                        oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter()))
+                                .authenticationEntryPoint(errorHandler)
+                                .accessDeniedHandler(errorHandler))
+                .exceptionHandling(
+                        ex -> ex.authenticationEntryPoint(errorHandler).accessDeniedHandler(errorHandler));
+        return http.build();
+    }
 
-	@Bean
-	PasswordEncoder passwordEncoder() {
-		// Delegating encoder: BCrypt by default, hashes are prefixed ({bcrypt}) so the algorithm can change later.
-		return PasswordEncoderFactories.createDelegatingPasswordEncoder();
-	}
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        // Delegating encoder: BCrypt by default, hashes are prefixed ({bcrypt}) so the algorithm can change later.
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+    }
 
-	@Bean
-	AuthenticationManager authenticationManager(UserDetailsService userDetailsService,
-			PasswordEncoder passwordEncoder) {
-		DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
-		provider.setPasswordEncoder(passwordEncoder);
-		return new ProviderManager(provider);
-	}
+    @Bean
+    AuthenticationManager authenticationManager(
+            UserDetailsService userDetailsService, PasswordEncoder passwordEncoder) {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
+        provider.setPasswordEncoder(passwordEncoder);
+        return new ProviderManager(provider);
+    }
 
-	@Bean
-	CorsConfigurationSource corsConfigurationSource(CorsProperties properties) {
-		CorsConfiguration config = new CorsConfiguration();
-		config.setAllowedOrigins(properties.allowedOrigins());
-		config.addAllowedMethod("*");
-		config.addAllowedHeader("*");
-		config.addExposedHeader("WWW-Authenticate");
-		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-		source.registerCorsConfiguration("/api/**", config);
-		return source;
-	}
+    @Bean
+    CorsConfigurationSource corsConfigurationSource(CorsProperties properties) {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(properties.allowedOrigins());
+        config.addAllowedMethod("*");
+        config.addAllowedHeader("*");
+        config.addExposedHeader("WWW-Authenticate");
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/**", config);
+        return source;
+    }
 
-	private static JwtAuthenticationConverter jwtAuthenticationConverter() {
-		JwtGrantedAuthoritiesConverter authorities = new JwtGrantedAuthoritiesConverter();
-		authorities.setAuthoritiesClaimName(SecurityConstants.ROLE_CLAIM);
-		authorities.setAuthorityPrefix(SecurityConstants.AUTHORITY_PREFIX);
-		JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
-		converter.setJwtGrantedAuthoritiesConverter(authorities);
-		return converter;
-	}
+    private static JwtAuthenticationConverter jwtAuthenticationConverter() {
+        JwtGrantedAuthoritiesConverter authorities = new JwtGrantedAuthoritiesConverter();
+        authorities.setAuthoritiesClaimName(SecurityConstants.ROLE_CLAIM);
+        authorities.setAuthorityPrefix(SecurityConstants.AUTHORITY_PREFIX);
+        JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
+        converter.setJwtGrantedAuthoritiesConverter(authorities);
+        return converter;
+    }
 }
