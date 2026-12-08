@@ -30,6 +30,11 @@ import com.indentia.backend.config.CorsProperties;
 @EnableMethodSecurity
 class SecurityConfig {
 
+    /** OpenAPI spec and Swagger UI, public in every profile (see docs/technical/api/openapi.md). */
+    private static final String[] API_DOCS_PATHS = {
+        "/v3/api-docs", "/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**"
+    };
+
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, ProblemDetailSecurityHandler errorHandler)
             throws Exception {
@@ -43,6 +48,8 @@ class SecurityConfig {
                         .requestMatchers("/actuator/health", "/actuator/health/**")
                         .permitAll()
                         .requestMatchers("/error")
+                        .permitAll()
+                        .requestMatchers(API_DOCS_PATHS)
                         .permitAll()
                         .requestMatchers("/api/admin/**", "/api/demo/admin")
                         .hasRole("ADMIN")
