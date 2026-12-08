@@ -1,18 +1,19 @@
+name: indentia
 
 services:
   mysql:
     image: mysql:8.4
-    container_name: kibootia-mysql
+    container_name: indentia-mysql
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
-      MYSQL_DATABASE: kibootia
-      MYSQL_USER: kibootia_app
+      MYSQL_DATABASE: indentia
+      MYSQL_USER: indentia_app
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
     ports:
       - "3307:3306"
     volumes:
-      - kibootia_mysql_data:/var/lib/mysql
+      - indentia_mysql_data:/var/lib/mysql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$${MYSQL_ROOT_PASSWORD}"]
       interval: 10s
@@ -22,7 +23,7 @@ services:
 
   adminer:
     image: adminer:latest
-    container_name: kibootia-adminer
+    container_name: indentia-adminer
     restart: unless-stopped
     ports:
       - "8081:8080"
@@ -32,5 +33,8 @@ services:
       mysql:
         condition: service_healthy
 
+  # backend:  (Spring Boot) - to be added
+  # frontend: (Next.js)     - to be added
+
 volumes:
-  kibootia_mysql_data:
+  indentia_mysql_data:
