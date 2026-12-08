@@ -1,0 +1,17 @@
+# Local development. Active by default (spring.profiles.default=dev).
+spring:
+  docker:
+    compose:
+      # Starts MySQL from the repo-root compose.yaml when the app starts (run from backend/).
+      # The datasource is then wired automatically from the running container.
+      enabled: true
+      file: ../compose.yaml
+      lifecycle-management: start-only # leave the DB running when the app stops
+
+app:
+  seed:
+    enabled: ${APP_SEED_ENABLED:true}
+
+logging:
+  level:
+    com.indentia: DEBUG

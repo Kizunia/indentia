@@ -1,0 +1,19 @@
+# Production. Activate with SPRING_PROFILES_ACTIVE=prod.
+# No defaults for connection details: startup fails fast if any are missing.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  docker:
+    compose:
+      enabled: false
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+
+app:
+  seed:
+    enabled: false # demo users are never created in prod (seeder is also @Profile dev/test)

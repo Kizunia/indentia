@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
+import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,9 +18,10 @@ import com.indentia.backend.user.UserRepository;
 
 /**
  * Creates one demo user per role on startup when {@code app.seed.enabled=true}.
- * Idempotent: existing emails are skipped. For local/demo use only.
+ * Idempotent: existing emails are skipped. Active only in the dev and test profiles.
  */
 @Component
+@Profile({"dev", "test"}) // never in prod, even if app.seed.enabled is set
 @ConditionalOnBooleanProperty("app.seed.enabled")
 public class DemoUserSeeder implements ApplicationRunner {
 
