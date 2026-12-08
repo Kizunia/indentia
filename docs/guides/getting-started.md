@@ -12,22 +12,26 @@ cp .env.example .env
 # Set JWT_SECRET to the output of: openssl rand -base64 48
 ```
 
-## 2. Start the database
-```bash
-docker compose up -d
-```
-Adminer runs at http://localhost:8081. Use server `mysql`, user `indentia_app`, database `indentia`.
-
-## 3. Run the backend
+## 2. Run the backend (starts the database too)
 ```bash
 cd backend
 ./mvnw spring-boot:run
 ```
-Flyway applies the migrations. With `APP_SEED_ENABLED=true`, the demo users are created.
+The default `dev` profile does this in order:
+1. Runs `docker compose up` for MySQL and Adminer, and waits until MySQL is healthy.
+2. Applies the Flyway migrations.
+3. Seeds the demo users.
+
+DevTools restarts the app automatically when you recompile. The database keeps running afterwards; stop it with `docker compose stop`.
+
+Adminer is at http://localhost:8081 (server `mysql`, user `indentia_app`, database `indentia`). To start only the database, run `docker compose up -d`.
+
+## 3. Explore the API
+Swagger UI is at http://localhost:8080/swagger-ui.html. See [OpenAPI](../technical/api/openapi.md) for how to authorize.
 
 If port 8080 is busy, set `SERVER_PORT=8090` in `.env`.
 
-## 4. Try it
+## 4. Demo accounts
 | Email | Password | Role |
 |---|---|---|
 | admin@ex.com | Admin@1234 | ADMIN |
@@ -39,5 +43,8 @@ See the [Auth API](../technical/api/auth.md) for curl examples.
 
 ## 5. Run the tests
 ```bash
-cd backend && ./mvnw test   # needs Docker
+cd backend
+./mvnw test              # needs Docker (Testcontainers)
+./mvnw -Pquality verify  # + architecture rules + formatting check
 ```
+Before committing, run `./mvnw spotless:apply`. See [code style](code-style.md).

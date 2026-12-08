@@ -12,3 +12,5 @@ How Indentia is built and run.
 | [infrastructure/](infrastructure/) | Docker Compose, deployment |
 | [testing/](testing/) | Test strategy |
 | [adr/](adr/) | Architecture Decision Records |
+
+Start with: [OpenAPI / Swagger](api/openapi.md) · [profiles](configuration/profiles.md) · [architecture tests](architecture/architecture-tests.md)

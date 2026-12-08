@@ -9,6 +9,8 @@ File: [`compose.yaml`](../../../compose.yaml) (project name `indentia`).
 | `backend` | – | – | Planned |
 | `frontend` | – | – | Planned |
 
+In the `dev` profile the backend starts these services itself. See [profiles](../configuration/profiles.md#docker-compose-integration-dev).
+
 ## Commands
 ```bash
 docker compose up -d          # start

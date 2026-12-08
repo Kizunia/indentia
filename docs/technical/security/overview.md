@@ -15,6 +15,7 @@
 ## Threat notes
 - **The JWT secret is critical.** Anyone with it can forge tokens. Keep it in `.env` or a secret store, and rotate it if it leaks; rotating signs everyone out.
 - **There is no token revocation** before expiry. Keep the expiry short.
-- **Demo users have known passwords.** Never enable `APP_SEED_ENABLED` outside local or demo environments.
+- **Demo users have known passwords.** Seeding runs only in the `dev` and `test` profiles. The `prod` profile never seeds, even with `APP_SEED_ENABLED=true`.
+- **The API docs are public** in every profile. See [OpenAPI](../api/openapi.md#security-note) for how to turn them off in prod.
 
 Details: [authentication](authentication.md) · [jwt](jwt.md) · [authorization](authorization.md)

@@ -11,9 +11,10 @@ Keep the docs in step with the code. See [contributing](guides/contributing.md#d
 | 🔍 [audits/](audits/README.md) | Code and security reviews, with findings | [latest audit](audits/2026-12-08-initial-backend-audit.md) |
 
 ## Quick links
-- [Getting started](guides/getting-started.md) · [Contributing](guides/contributing.md)
+- [Getting started](guides/getting-started.md) · [Contributing](guides/contributing.md) · [Code style](guides/code-style.md)
+- [Swagger / OpenAPI](technical/api/openapi.md) · [Profiles](technical/configuration/profiles.md) · [Architecture tests](technical/architecture/architecture-tests.md)
 - [Backend structure](technical/architecture/backend-structure.md) · [Coupling rules](technical/architecture/coupling-rules.md)
 - [Security](technical/security/overview.md) · [Auth API](technical/api/auth.md)
-- [Migrations](technical/database/migrations.md) · [Environment variables](technical/configuration/environment-variables.md)
+- [Migrations](technical/database/migrations.md) · [Environment variables](technical/configuration/environment-variables.md) · [Application config](technical/configuration/application-config.md)
 - [Functional requirements](software-engineering/functional-requirements.md) · [Traceability](software-engineering/traceability.md)
 - [ADRs](technical/adr/README.md) · [Open decisions](product/decisions/open-decisions.md)
