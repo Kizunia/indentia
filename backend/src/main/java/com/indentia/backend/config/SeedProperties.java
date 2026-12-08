@@ -8,5 +8,4 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @param enabled whether demo users are created on startup
  */
 @ConfigurationProperties(prefix = "app.seed")
-public record SeedProperties(boolean enabled) {
-}
+public record SeedProperties(boolean enabled) {}

@@ -28,4 +28,7 @@ Scope: the Spring Boot scaffold (commits `d6e932f`, `efecbfa`), `compose.yaml`, 
 ## Follow-ups
 - [ ] Add rate limiting or lockout for login
 - [ ] Add admin user management (create, disable, reset password)
-- [ ] Add a backend Dockerfile and compose service
+- [ ] Add a backend Dockerfile and compose service (set `SPRING_PROFILES_ACTIVE=prod`)
+- [x] API documentation (Swagger UI), done 2026-12-08
+- [x] Architecture rules as tests (ArchUnit) and formatting (Spotless), done 2026-12-08
+- [ ] Run `-Pquality verify` in CI

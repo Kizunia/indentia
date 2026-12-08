@@ -18,22 +18,22 @@ import org.springframework.web.servlet.HandlerExceptionResolver;
 @Component
 class ProblemDetailSecurityHandler implements AuthenticationEntryPoint, AccessDeniedHandler {
 
-	private final HandlerExceptionResolver resolver;
+    private final HandlerExceptionResolver resolver;
 
-	ProblemDetailSecurityHandler(@Qualifier("handlerExceptionResolver") HandlerExceptionResolver resolver) {
-		this.resolver = resolver;
-	}
+    ProblemDetailSecurityHandler(@Qualifier("handlerExceptionResolver") HandlerExceptionResolver resolver) {
+        this.resolver = resolver;
+    }
 
-	@Override
-	public void commence(HttpServletRequest request, HttpServletResponse response,
-			AuthenticationException authException) {
-		response.setHeader("WWW-Authenticate", "Bearer");
-		resolver.resolveException(request, response, null, authException);
-	}
+    @Override
+    public void commence(
+            HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) {
+        response.setHeader("WWW-Authenticate", "Bearer");
+        resolver.resolveException(request, response, null, authException);
+    }
 
-	@Override
-	public void handle(HttpServletRequest request, HttpServletResponse response,
-			AccessDeniedException accessDeniedException) {
-		resolver.resolveException(request, response, null, accessDeniedException);
-	}
+    @Override
+    public void handle(
+            HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) {
+        resolver.resolveException(request, response, null, accessDeniedException);
+    }
 }

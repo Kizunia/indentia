@@ -6,6 +6,7 @@ Rules live in `security.SecurityConfig`. The first match wins.
 |---|---|
 | `POST /api/auth/login` | Public |
 | `/actuator/health/**` | Public |
+| `/swagger-ui.html`, `/swagger-ui/**`, `/v3/api-docs/**` | Public ([OpenAPI](../api/openapi.md)) |
 | `/api/admin/**`, `/api/demo/admin` | ADMIN |
 | `/api/demo/approver` | APPROVER, ADMIN |
 | `/api/demo/store` | STORE_KEEPER, ADMIN |

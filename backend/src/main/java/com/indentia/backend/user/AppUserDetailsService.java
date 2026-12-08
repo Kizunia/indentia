@@ -14,16 +14,17 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class AppUserDetailsService implements UserDetailsService {
 
-	private final UserRepository userRepository;
+    private final UserRepository userRepository;
 
-	public AppUserDetailsService(UserRepository userRepository) {
-		this.userRepository = userRepository;
-	}
+    public AppUserDetailsService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
-	@Override
-	public UserDetails loadUserByUsername(String email) {
-		return userRepository.findByEmailIgnoreCase(email)
-				.map(AppUserPrincipal::from)
-				.orElseThrow(() -> new UsernameNotFoundException("User not found"));
-	}
+    @Override
+    public UserDetails loadUserByUsername(String email) {
+        return userRepository
+                .findByEmailIgnoreCase(email)
+                .map(AppUserPrincipal::from)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+    }
 }

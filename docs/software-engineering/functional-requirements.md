@@ -46,3 +46,4 @@ Status: ✅ done · 🟡 in progress · ⬜ not started (Spring backend)
 | FR-A03 | Get the current user's profile | ✅ |
 | FR-A04 | Role-based access to API routes | ✅ (pattern in place) |
 | FR-A05 | Health endpoint for operations | ✅ |
+| FR-A06 | Interactive API documentation (OpenAPI / Swagger UI) | ✅ |

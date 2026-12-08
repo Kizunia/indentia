@@ -1,0 +1,7 @@
+# Test profile: deterministic values independent of the developer's .env.
+# The datasource comes from Testcontainers (@ServiceConnection).
+app:
+  jwt:
+    secret: dGVzdC1zZWNyZXQtdGVzdC1zZWNyZXQtdGVzdC1zZWNyZXQtdGVzdC1zZWNyZXQ=
+  seed:
+    enabled: false

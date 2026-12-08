@@ -5,7 +5,10 @@
 - Backend is packaged by feature under `com.indentia.backend`. Follow `docs/technical/architecture/coupling-rules.md`.
 - Schema changes only through new Flyway migrations in `backend/src/main/resources/db/migration`. Never edit merged migrations.
 - Secrets live in the root `.env` (git-ignored). Mirror every new variable in `.env.example`.
-- Tests: `cd backend && ./mvnw test` (needs Docker for Testcontainers).
+- Run locally: `cd backend && ./mvnw spring-boot:run`. The `dev` profile (default) starts MySQL from compose.yaml. Swagger: `/swagger-ui.html`.
+- Config is YAML (`application.yml` + `-dev` / `-prod` / `-test`).
+- Tests: `cd backend && ./mvnw test` (needs Docker for Testcontainers). Quality gate (warn-only): `./mvnw -Pquality verify` (ArchUnit + Spotless).
+- Format Java with `./mvnw spotless:apply` (Palantir) before committing.
 
 ## Docs must stay current
 Every code change updates the matching docs in the same change. Use the checklist in `docs/guides/contributing.md`.

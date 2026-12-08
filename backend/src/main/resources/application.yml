@@ -1,0 +1,54 @@
+# Shared configuration for every profile.
+# Profile overrides: application-dev.yml, application-prod.yml (tests: application-test.yml).
+spring:
+  application:
+    name: indentia
+  profiles:
+    default: dev # used when SPRING_PROFILES_ACTIVE is not set
+  config:
+    # Load the repo-root .env (when running from backend/). Real environment variables take precedence.
+    import: "optional:file:../.env[.properties],optional:file:.env[.properties]"
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3307/indentia}
+    username: ${DB_USERNAME:indentia_app}
+    password: ${DB_PASSWORD:${MYSQL_PASSWORD:}}
+  jpa:
+    hibernate:
+      ddl-auto: validate # schema is owned by Flyway
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  docker:
+    compose:
+      enabled: false # turned on in the dev profile
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  default-produces-media-type: application/json
+  swagger-ui:
+    path: /swagger-ui.html
+    persist-authorization: true
+    operations-sorter: method
+    tags-sorter: alpha
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiry-minutes: ${JWT_EXPIRY_MINUTES:60}
+    issuer: indentia
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  seed:
+    enabled: false # enabled in the dev profile

@@ -9,6 +9,9 @@
 - Follow the [coupling rules](../technical/architecture/coupling-rules.md) and the [backend structure](../technical/architecture/backend-structure.md).
 - Schema changes go only through new Flyway migrations ([rules](../technical/database/migrations.md)).
 - Never commit `.env` or other secrets.
+- Format with `./mvnw spotless:apply` ([code style](code-style.md)).
+- Before opening a PR, run `./mvnw -Pquality verify` (tests, [architecture rules](../technical/architecture/architecture-tests.md), formatting).
+- Document new endpoints with OpenAPI annotations ([conventions](../technical/api/openapi.md#conventions-for-new-controllers)).
 
 ## Docs are part of the change ✅
 A PR is not complete until the docs match the code. Check this list:
@@ -17,7 +20,8 @@ A PR is not complete until the docs match the code. Check this list:
 |---|---|
 | An endpoint | `technical/api/<feature>.md` |
 | A table or migration | `technical/database/schema/<table>.md`, `database/overview.md`, `database/migrations.md` |
-| Config or an env var | `technical/configuration/*`, `.env.example` |
+| Config, a profile or an env var | `technical/configuration/*`, `.env.example` |
+| A new feature package | `FEATURE_PACKAGES` in `ArchitectureTest`, `architecture/backend-structure.md` |
 | Security rules or roles | `technical/security/authorization.md`, `product/rules/roles-and-permissions.md` |
 | A requirement implemented | `software-engineering/functional-requirements.md`, `traceability.md` |
 | A significant decision | A new ADR in `technical/adr/` |
