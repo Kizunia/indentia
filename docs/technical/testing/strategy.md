@@ -30,5 +30,12 @@ cd backend
 - `indent.access.AccessPolicyTest` (304 table-driven cases) and `IndentScopeSpecsIntegrationTest`: permission matrix and scope queries
 - `indent.seed.SeedingIntegrationTest`: seeders are complete and idempotent
 - `user.RoleTest`: role parsing and legacy roles
+- `indent.domain.*` (Phase 2; own Spring context and database, settable clock, expected counts from SQL):
+  - `IndentCreateIntegrationTest`: create, submit-on-create, server-set fields, midnight in the business zone, stock snapshot, validation, numbering (10 parallel creates, failed create, preview)
+  - `IndentEditIntegrationTest`: remark and line edits, add/delete line, `NOT_EDITABLE` vs `VERSION_CONFLICT`, `NOT_FOUND` vs `FORBIDDEN`, submit, delete, edit/submit race
+  - `IndentListIntegrationTest`: scope per role, filters, exact-first paging, wildcards, page size, creators
+  - `ItemMetaMeIntegrationTest`: item search, stock lookup, meta, `GET /api/me`
+  - `IndentDuplicatesAllowedIntegrationTest`, `StockProviderSeamIntegrationTest`: the duplicate flag and the replaceable stock source
+- `indent.service.DomainPureTest`, `StockServiceTest`, `ItemServiceTest`: pure helpers and the stock provider
 - `config.ApiDocsIntegrationTest`: OpenAPI spec and Swagger UI are public; bearer scheme is declared
 - `architecture.ArchitectureTest`: 10 ArchUnit rules (only with `-Pquality`)

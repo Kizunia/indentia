@@ -33,6 +33,7 @@ See [profiles](profiles.md) for what each profile changes.
 | `spring.jpa.open-in-view` | `false` | No lazy loading in controllers |
 | `spring.jackson.deserialization.fail-on-unknown-properties` | `true` | Unknown JSON fields are a 400 |
 | `logging.pattern.level` | includes `requestId` | Correlate logs with responses |
+| `spring.jpa.properties.hibernate.default_batch_fetch_size` | `50` | A list page loads its lines and masters in a few queries, not one per row |
 | `spring.docker.compose.enabled` | `false` (dev: `true`) | Only dev starts the compose DB |
 | `management.endpoints.web.exposure.include` | `health` | Expose as little as possible |
 | `springdoc.swagger-ui.path` | `/swagger-ui.html` | See [OpenAPI](../api/openapi.md) |

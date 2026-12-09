@@ -11,4 +11,4 @@
 ## Consequences
 - Clients see one error shape and one code set, whatever failed.
 - No new codes appear without a plan change.
-- `ResourceNotFoundException` and `BusinessRuleException` remain as transitional subclasses of `AppException` until Phase 2 replaces them.
+- `ResourceNotFoundException` and `BusinessRuleException` were transitional subclasses of `AppException`; Phase 2 removed them. Services throw `AppException` directly.

@@ -9,7 +9,7 @@
 - The plan names one `SampleDataSeeder`; three ordered seeders were used (the plan allowed ordering). See [ADR 0015](../technical/adr/0015-ordered-seeders-and-department-directory.md).
 - Indent idempotency key is date + time + creator (a superset of the plan's key).
 - `Indent.createdAt` uses `@CreationTimestamp`, so sample Indents' `created_at` is the seeding time, not the prototype's. Phase 2 may refine it.
-- `BusinessRuleException` / `ResourceNotFoundException` stay until Phase 2.
+- `BusinessRuleException` / `ResourceNotFoundException` stayed until Phase 2, which removed them.
 - The permission matrix is provisional (open decision 11).
 
 ## How to run

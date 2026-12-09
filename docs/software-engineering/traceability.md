@@ -20,3 +20,17 @@ Base package: `backend/src/main/java/com/indentia/backend/`
 | Plan P1: configuration and clock | `config.IndentProperties`, `config.ClockConfig`, `common.time.BusinessClock` | – | `IndentPropertiesTest`, `BusinessClockTest` |
 | Plan P1: permissions (BR-16) | `indent.access.*` | – | `AccessPolicyTest`, `IndentScopeSpecsIntegrationTest` |
 | Plan P1: sample data | `indent.seed.*`, `user.seed.*` | – | `indent.seed.SeedingIntegrationTest` |
+| BR-01 / FR-08 At least one line | `IndentCommandService#create`, `#deleteLine` | – | `IndentCreateIntegrationTest.noItemsIsIndentEmpty`, `IndentEditIntegrationTest.deletingALineRenumbersAndTheLastLineIsProtected` |
+| BR-02 / FR-02 Number generated | `NumberingService`, `IndentCommandService#create` | – | `IndentCreateIntegrationTest` (numbering tests) |
+| BR-04 Stock never written | `StockProvider` (read-only) | – | `IndentCreateIntegrationTest.stockSnapshotIsReadByTheServer…` |
+| BR-05 Draft and Submit separate | `IndentCommandService#create`, `#submit` | – | `IndentCreateIntegrationTest`, `IndentEditIntegrationTest.submit…` |
+| BR-06 Header immutable | request DTOs carry no header fields | – | `IndentEditIntegrationTest` |
+| BR-08 Authorization | `IndentCommandService`, `IndentQueryService`, `AccessPolicy` | – | `IndentEditIntegrationTest.anotherUsersIndent…` |
+| BR-09 Duplicates blocked | `IndentCommandService#assertNoDuplicates` | – | `IndentCreateIntegrationTest.theSameItemTwice…`, `IndentDuplicatesAllowedIntegrationTest` |
+| BR-11 / BR-12 Draft edits only | `IndentCommandService#updateLine`, `IndentLock` | – | `IndentEditIntegrationTest` |
+| BR-13 Exact-first search | `IndentQueryService#list`, `IndentFilterSpecs` | – | `IndentListIntegrationTest` |
+| FR-11/12/13/15 List, search, filter, page | `IndentQueryService#list` | – | `IndentListIntegrationTest` |
+| FR-23 Item search | `ItemService#search`, `ItemSpecs` | – | `ItemMetaMeIntegrationTest` |
+| FR-07 Current stock | `ItemService#stock`, `StockService` | – | `ItemMetaMeIntegrationTest`, `StockServiceTest` |
+| Plan P2: `GET /api/me` | `indent.MeController`, `MeService` | `GET /api/me` | `ItemMetaMeIntegrationTest.me…` |
+| Plan P2: version token | `Indent#markUpdated`, `VersionToken`, `IndentLock` | – | `DomainPureTest`, `IndentEditIntegrationTest` |

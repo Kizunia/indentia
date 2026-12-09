@@ -19,6 +19,7 @@ An ADR records one significant decision. ADRs are **immutable** once accepted. T
 | [0013](0013-excel-export-apache-poi.md) | Excel export with Apache POI | Accepted |
 | [0014](0014-closed-error-catalogue.md) | Closed error catalogue also covers framework errors | Accepted |
 | [0015](0015-ordered-seeders-and-department-directory.md) | Ordered seeders and the DepartmentDirectory seam | Accepted |
+| [0016](0016-write-lock-rereads-the-row.md) | The write lock re-reads the row instead of refreshing it | Accepted |
 
 ## Template
 ```markdown
