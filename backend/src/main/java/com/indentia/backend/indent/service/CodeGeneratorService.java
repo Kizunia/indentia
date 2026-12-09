@@ -24,24 +24,22 @@ public class CodeGeneratorService {
 
     @Transactional
     public String generateItemCode() {
-        Number seq = (Number)
-                entityManager.createNativeQuery("SELECT nextval('seq_item_code')").getSingleResult();
+        Number seq = (Number) entityManager
+                .createNativeQuery("SELECT nextval('seq_item_code')")
+                .getSingleResult();
         return String.format("ITM-%06d", seq.longValue());
     }
 
     @Transactional
     public String generateIndentNumber(LocalDate indentDate) {
-        Number seq = (Number) entityManager
-                .createNativeQuery(
-                        """
+        Number seq = (Number)
+                entityManager.createNativeQuery("""
                         INSERT INTO indent_number_counter (counter_date, last_value)
                         VALUES (?1, 1)
                         ON CONFLICT (counter_date)
                         DO UPDATE SET last_value = indent_number_counter.last_value + 1
                         RETURNING last_value
-                        """)
-                .setParameter(1, indentDate)
-                .getSingleResult();
+                        """).setParameter(1, indentDate).getSingleResult();
         return String.format("IND-%s-%04d", indentDate.format(INDENT_DATE_FORMAT), seq.longValue());
     }
 }

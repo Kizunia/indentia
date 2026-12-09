@@ -124,8 +124,7 @@ class IndentServiceTest {
                 null,
                 List.of(new IndentDetailInput(1L, 1L, "Test", BigDecimal.ZERO, date.plusDays(1))));
 
-        assertThatThrownBy(() -> indentService.createDraftIndent(zeroQty))
-                .isInstanceOf(BusinessRuleException.class);
+        assertThatThrownBy(() -> indentService.createDraftIndent(zeroQty)).isInstanceOf(BusinessRuleException.class);
 
         CreateIndentCommand tooManyDecimals = new CreateIndentCommand(
                 1L,
@@ -153,8 +152,8 @@ class IndentServiceTest {
 
         when(indentRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(indent));
 
-        UpdateIndentCommand update = new UpdateIndentCommand(List.of(new DraftDetailUpdate(
-                100L, "Updated purpose", new BigDecimal("3.750"), date.plusDays(5), "BOX")));
+        UpdateIndentCommand update = new UpdateIndentCommand(List.of(
+                new DraftDetailUpdate(100L, "Updated purpose", new BigDecimal("3.750"), date.plusDays(5), "BOX")));
 
         Indent updated = indentService.updateDraftIndent(10L, update);
 
@@ -170,13 +169,7 @@ class IndentServiceTest {
     @Test
     void submittedIndentCannotBeEditedOrResubmitted() {
         Indent indent = new Indent(
-                "IND-20261209-0002",
-                indentType,
-                LocalDate.of(2026, 12, 9),
-                LocalTime.NOON,
-                department,
-                "User",
-                null);
+                "IND-20261209-0002", indentType, LocalDate.of(2026, 12, 9), LocalTime.NOON, department, "User", null);
         IndentDetail detail = new IndentDetail(
                 item, department, "Use", BigDecimal.ZERO, new BigDecimal("5.000"), LocalDate.of(2026, 12, 15));
         ReflectionTestUtils.setField(detail, "id", 1L);
@@ -185,24 +178,17 @@ class IndentServiceTest {
 
         when(indentRepository.findByIdForUpdate(5L)).thenReturn(Optional.of(indent));
 
-        UpdateIndentCommand update = new UpdateIndentCommand(List.of(new DraftDetailUpdate(
-                1L, "Edited", new BigDecimal("5.000"), LocalDate.of(2026, 12, 15), "NOS")));
+        UpdateIndentCommand update = new UpdateIndentCommand(List.of(
+                new DraftDetailUpdate(1L, "Edited", new BigDecimal("5.000"), LocalDate.of(2026, 12, 15), "NOS")));
 
-        assertThatThrownBy(() -> indentService.updateDraftIndent(5L, update))
-                .isInstanceOf(BusinessRuleException.class);
+        assertThatThrownBy(() -> indentService.updateDraftIndent(5L, update)).isInstanceOf(BusinessRuleException.class);
         assertThatThrownBy(() -> indentService.submitIndent(5L)).isInstanceOf(BusinessRuleException.class);
     }
 
     @Test
     void removeDetailValidatesOwnershipBeforeLastDetailRule() {
         Indent indent = new Indent(
-                "IND-20261209-0003",
-                indentType,
-                LocalDate.of(2026, 12, 9),
-                LocalTime.NOON,
-                department,
-                "User",
-                null);
+                "IND-20261209-0003", indentType, LocalDate.of(2026, 12, 9), LocalTime.NOON, department, "User", null);
         IndentDetail detail = new IndentDetail(
                 item, department, "Use", BigDecimal.ZERO, new BigDecimal("1.000"), LocalDate.of(2026, 12, 15));
         ReflectionTestUtils.setField(detail, "id", 1L);
@@ -213,20 +199,13 @@ class IndentServiceTest {
         assertThatThrownBy(() -> indentService.removeDetailFromDraft(6L, 999L))
                 .isInstanceOf(ResourceNotFoundException.class);
 
-        assertThatThrownBy(() -> indentService.removeDetailFromDraft(6L, 1L))
-                .isInstanceOf(BusinessRuleException.class);
+        assertThatThrownBy(() -> indentService.removeDetailFromDraft(6L, 1L)).isInstanceOf(BusinessRuleException.class);
     }
 
     @Test
     void removeDetailSucceedsWhenMultipleDetailsExist() {
         Indent indent = new Indent(
-                "IND-20261209-0004",
-                indentType,
-                LocalDate.of(2026, 12, 9),
-                LocalTime.NOON,
-                department,
-                "User",
-                null);
+                "IND-20261209-0004", indentType, LocalDate.of(2026, 12, 9), LocalTime.NOON, department, "User", null);
         IndentDetail d1 = new IndentDetail(
                 item, department, "Use 1", BigDecimal.ZERO, new BigDecimal("1.000"), LocalDate.of(2026, 12, 15));
         IndentDetail d2 = new IndentDetail(

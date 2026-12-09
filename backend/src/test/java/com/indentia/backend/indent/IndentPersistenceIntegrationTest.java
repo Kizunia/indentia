@@ -325,7 +325,11 @@ class IndentPersistenceIntegrationTest {
                 "Line repair",
                 List.of(
                         new IndentDetailInput(
-                                item.getId(), department.getId(), "Motor 1", new BigDecimal("1.250"), today.plusDays(2)),
+                                item.getId(),
+                                department.getId(),
+                                "Motor 1",
+                                new BigDecimal("1.250"),
+                                today.plusDays(2)),
                         new IndentDetailInput(
                                 item.getId(),
                                 department.getId(),
@@ -385,8 +389,8 @@ class IndentPersistenceIntegrationTest {
         String email = "casecheck@ex.com";
         userRepository.saveAndFlush(new User(email, "{noop}pw", "Case User", Role.USER));
 
-        assertThatThrownBy(() -> userRepository.saveAndFlush(
-                        new User("CaseCheck@EX.com", "{noop}pw", "Duplicate", Role.USER)))
+        assertThatThrownBy(() ->
+                        userRepository.saveAndFlush(new User("CaseCheck@EX.com", "{noop}pw", "Duplicate", Role.USER)))
                 .isInstanceOf(DataIntegrityViolationException.class);
     }
 }
