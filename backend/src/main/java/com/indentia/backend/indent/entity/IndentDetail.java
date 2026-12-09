@@ -139,6 +139,11 @@ public class IndentDetail {
         return currentStockAtEntry;
     }
 
+    /** Submit stores the stock as it is at that moment (domain rules: submit). */
+    public void setCurrentStockAtEntry(BigDecimal currentStockAtEntry) {
+        this.currentStockAtEntry = currentStockAtEntry;
+    }
+
     public BigDecimal getRequiredQuantity() {
         return requiredQuantity;
     }

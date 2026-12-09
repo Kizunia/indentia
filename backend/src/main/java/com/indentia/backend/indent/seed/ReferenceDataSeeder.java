@@ -21,7 +21,7 @@ import com.indentia.backend.indent.repository.DepartmentRepository;
 import com.indentia.backend.indent.repository.IndentTypeRepository;
 import com.indentia.backend.indent.repository.ItemRepository;
 import com.indentia.backend.indent.repository.StockRepository;
-import com.indentia.backend.indent.service.CodeGeneratorService;
+import com.indentia.backend.indent.service.NumberingService;
 
 /**
  * SAMPLE reference data: departments, indent types, and items with their opening stock.
@@ -44,14 +44,14 @@ class ReferenceDataSeeder implements ApplicationRunner {
     private final IndentTypeRepository indentTypes;
     private final ItemRepository items;
     private final StockRepository stock;
-    private final CodeGeneratorService codes;
+    private final NumberingService codes;
 
     ReferenceDataSeeder(
             DepartmentRepository departments,
             IndentTypeRepository indentTypes,
             ItemRepository items,
             StockRepository stock,
-            CodeGeneratorService codes) {
+            NumberingService codes) {
         this.departments = departments;
         this.indentTypes = indentTypes;
         this.items = items;
@@ -98,7 +98,7 @@ class ReferenceDataSeeder implements ApplicationRunner {
             return false;
         }
         Item item = items.save(new Item(
-                codes.generateItemCode(),
+                codes.nextItemCode(),
                 sample.name(),
                 blankToNull(sample.specification()),
                 blankToNull(sample.drawingNumber()),

@@ -27,7 +27,7 @@ import com.indentia.backend.indent.repository.IndentRepository;
 import com.indentia.backend.indent.repository.IndentTypeRepository;
 import com.indentia.backend.indent.repository.ItemRepository;
 import com.indentia.backend.indent.repository.StockRepository;
-import com.indentia.backend.indent.service.CodeGeneratorService;
+import com.indentia.backend.indent.service.NumberingService;
 import com.indentia.backend.user.seed.DemoUsers;
 
 /**
@@ -57,7 +57,7 @@ class SampleIndentSeeder implements ApplicationRunner {
     private final IndentTypeRepository indentTypes;
     private final ItemRepository items;
     private final StockRepository stock;
-    private final CodeGeneratorService codes;
+    private final NumberingService codes;
 
     SampleIndentSeeder(
             IndentRepository indents,
@@ -65,7 +65,7 @@ class SampleIndentSeeder implements ApplicationRunner {
             IndentTypeRepository indentTypes,
             ItemRepository items,
             StockRepository stock,
-            CodeGeneratorService codes) {
+            NumberingService codes) {
         this.indents = indents;
         this.departments = departments;
         this.indentTypes = indentTypes;
@@ -105,7 +105,7 @@ class SampleIndentSeeder implements ApplicationRunner {
 
         Department header = require(departmentsByName, sample.department(), "department");
         Indent indent = new Indent(
-                codes.generateIndentNumber(date),
+                codes.nextIndentNumber(date),
                 require(typesByName, sample.type(), "indent type"),
                 date,
                 time,

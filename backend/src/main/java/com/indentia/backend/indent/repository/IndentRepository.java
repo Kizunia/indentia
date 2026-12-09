@@ -7,6 +7,9 @@ import java.util.Optional;
 
 import jakarta.persistence.LockModeType;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -17,7 +20,8 @@ import org.springframework.data.repository.query.Param;
 import com.indentia.backend.indent.entity.Indent;
 import com.indentia.backend.indent.enums.IndentStatus;
 
-public interface IndentRepository extends JpaRepository<Indent, Long>, JpaSpecificationExecutor<Indent> {
+public interface IndentRepository
+        extends JpaRepository<Indent, Long>, JpaSpecificationExecutor<Indent>, IndentRepositoryCustom {
 
     Optional<Indent> findByIndentNumber(String indentNumber);
 
@@ -35,4 +39,13 @@ public interface IndentRepository extends JpaRepository<Indent, Long>, JpaSpecif
 
     @EntityGraph(attributePaths = {"indentType", "department", "details", "details.item", "details.department"})
     List<Indent> findAllWithDetailsByStatusOrderByIndentDateDescIdDesc(IndentStatus status);
+
+    /** A page of the list: the two masters every summary shows are loaded with it. */
+    @Override
+    @EntityGraph(attributePaths = {"indentType", "department"})
+    Page<Indent> findAll(Specification<Indent> spec, Pageable pageable);
+
+    /** One indent by its number, with its masters, lines and the lines' masters (one query). */
+    @EntityGraph(attributePaths = {"indentType", "department", "details", "details.item", "details.department"})
+    Optional<Indent> findOne(Specification<Indent> spec);
 }

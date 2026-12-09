@@ -16,6 +16,9 @@ spring:
     hibernate:
       ddl-auto: validate # schema is owned by Flyway
     open-in-view: false
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50 # lazy lines and masters of a list page load in a few queries, not one per row
   jackson:
     deserialization:
       fail-on-unknown-properties: true # strict JSON: clients cannot send fields we do not define (R10)

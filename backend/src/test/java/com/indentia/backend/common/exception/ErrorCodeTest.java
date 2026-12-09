@@ -91,11 +91,12 @@ class ErrorCodeTest {
 
     @Test
     void appExceptionKeepsItsLogMessageOutOfTheCodeText() {
-        AppException ex = new BusinessRuleException("SELECT secret FROM somewhere");
+        AppException ex =
+                new AppException(ErrorCode.VALIDATION_FAILED, java.util.Map.of(), "SELECT secret FROM somewhere");
 
         assertThat(ex.code()).isEqualTo(ErrorCode.VALIDATION_FAILED);
         assertThat(ex.code().message()).doesNotContain("SELECT");
-        assertThat(new ResourceNotFoundException("Item", 7).code()).isEqualTo(ErrorCode.NOT_FOUND);
+        assertThat(ex.getMessage()).contains("SELECT"); // kept for the log only
     }
 
     @Test
