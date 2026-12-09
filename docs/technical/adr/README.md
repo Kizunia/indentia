@@ -17,6 +17,8 @@ An ADR records one significant decision. ADRs are **immutable** once accepted. T
 | [0011](0011-frontend-ssr-bff-cookie.md) | Frontend: Next.js SSR with a BFF cookie | Accepted |
 | [0012](0012-created-by-stores-email.md) | created_by stores the creator's email | Accepted |
 | [0013](0013-excel-export-apache-poi.md) | Excel export with Apache POI | Accepted |
+| [0014](0014-closed-error-catalogue.md) | Closed error catalogue also covers framework errors | Accepted |
+| [0015](0015-ordered-seeders-and-department-directory.md) | Ordered seeders and the DepartmentDirectory seam | Accepted |
 
 ## Template
 ```markdown

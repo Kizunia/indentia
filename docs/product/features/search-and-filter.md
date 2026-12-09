@@ -8,3 +8,5 @@
 - 10 Indents per page, newest first (FR-15, FR-28)
 - Row selection and select-all-on-page (FR-26)
 - Clear filters (FR-27)
+- One Date / Range picker for the date filter
+- Item search is exact-first, then partial (BR-13)

@@ -1,0 +1,13 @@
+# Product implementation
+
+What was actually built, per [plan](../plan/README.md) phase, how it was verified, and where it deviates from the plan. Each phase has a small set of files.
+
+| Phase | Status | Start here |
+|---|---|---|
+| 1 Foundation | Implemented and verified | [phase-1-foundation.md](phase-1-foundation.md) |
+| 2 Domain services | Not started | [plan](../plan/phases/phase-2-domain-services.md) |
+| 3 REST API | Not started | [plan](../plan/phases/phase-3-rest-api.md) |
+| 4 Frontend | Not started | [plan](../plan/phases/phase-4-frontend.md) |
+| 5 Verification | Not started | [plan](../plan/phases/phase-5-verification.md) |
+
+Rule: update the phase files in the same change as the code (see [contributing](../guides/contributing.md)).

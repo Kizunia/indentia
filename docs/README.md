@@ -9,6 +9,7 @@ Keep the docs in step with the code. See [contributing](guides/contributing.md#d
 | ⚙️ [technical/](technical/README.md) | *How* is it built and run? | [system overview](technical/architecture/system-overview.md) |
 | 🧭 [guides/](guides/) | How do I set up and contribute? | [getting started](guides/getting-started.md) |
 | 🗺️ [plan/](plan/README.md) | *What is the roadmap* from prototype to Indentia? Phases, contracts, parity checklist | [plan overview](plan/README.md) |
+| ✅ [product-implementation/](product-implementation/README.md) | *What was built*, per plan phase, and how it was verified | [Phase 1](product-implementation/phase-1-foundation.md) |
 | 🔍 [audits/](audits/README.md) | Code and security reviews, with findings | [latest audit](audits/2026-12-08-initial-backend-audit.md) |
 
 ## Quick links

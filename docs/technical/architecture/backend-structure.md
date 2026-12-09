@@ -5,20 +5,20 @@ The code is **packaged by feature** (see [ADR 0001](../adr/0001-package-by-featu
 ```
 backend/src/main/java/com/indentia/backend/
 ├── IndentiaApplication.java
-├── config/      @ConfigurationProperties records (JwtProperties, CorsProperties, SeedProperties), OpenApiConfig
-├── security/    SecurityConfig, JwtConfig, JwtTokenService, ProblemDetailSecurityHandler, SecurityConstants
-├── auth/        AuthController, AuthService, dto/
-├── user/        User, Role, UserRepository, UserService, AppUserDetailsService, AppUserPrincipal, dto/, seed/
-├── indent/      entity/, enums/, repository/, service/, dto/ (domain persistence layer)
+├── config/      @ConfigurationProperties records (JwtProperties, CorsProperties, SeedProperties, IndentProperties), ClockConfig, OpenApiConfig
+├── security/    SecurityConfig, JwtConfig, JwtTokenService, ProblemDetailSecurityHandler, SecurityConstants, CurrentUser + argument resolver
+├── auth/        AuthController, AuthService, dto/, dev/ (session switcher, dev/test only)
+├── user/        User, Role, UserRepository, UserService, AppUserDetailsService, AppUserPrincipal, DepartmentDirectory, dto/, seed/ (DemoUsers, DemoUserSeeder)
+├── indent/      entity/, enums/, repository/, service/, dto/, access/ (permission matrix, AccessPolicy), seed/ (reference data and sample Indents)
 ├── demo/        DemoController (sample role-gated routes; delete when real features exist)
-└── common/      error/GlobalExceptionHandler, exception/ (ResourceNotFoundException, BusinessRuleException)
+└── common/      error/ (GlobalExceptionHandler, ProblemDetails), exception/ (ErrorCode, AppException), web/RequestIdFilter, time/BusinessClock
 
 backend/src/main/resources/
 ├── application.yml          shared config
 ├── application-dev.yml      dev profile (default, Docker Compose enabled)
 ├── application-local.yml    local PostgreSQL override (use with dev,local)
 ├── application-prod.yml     prod profile
-└── db/migration/            V1__create_users.sql, V2__create_indent_domain.sql, V3__unique_lower_users_email.sql
+└── db/migration/            V1__create_users.sql, V2__create_indent_domain.sql, V3__unique_lower_users_email.sql, V4__add_user_department.sql
 
 backend/src/test/java/com/indentia/backend/
 ├── TestcontainersConfiguration.java

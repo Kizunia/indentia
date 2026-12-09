@@ -4,7 +4,7 @@
 |---|---|---|
 | Unit | JUnit 5 | Pure logic (number generators, validators) |
 | Web slice | `@WebMvcTest` + MockMvc | Controller mapping and validation |
-| Integration | `@SpringBootTest` + MockMvc + **Testcontainers MySQL 8.4** | Full flows against a real DB |
+| Integration | `@SpringBootTest` + MockMvc + **Testcontainers PostgreSQL 17** | Full flows against a real DB |
 | Architecture | ArchUnit, tagged `architecture`, opt-in | Package and layer rules ([details](../architecture/architecture-tests.md)) |
 
 ## Running
@@ -22,6 +22,13 @@ cd backend
 
 ## Current suites
 - `IndentiaApplicationTests`: the context loads, migrations apply, and the schema validates
-- `auth.AuthFlowIntegrationTest`: login, `/me`, bad token, role gating
+- `auth.AuthFlowIntegrationTest`: login, `/me`, bad token, role gating (six demo users; legacy-role users inserted by the test)
+- `auth.JwtClaimsIntegrationTest`: `sub`, `role`, `uid`, `name`, `dept` claims
+- `auth.dev.DevSessionIntegrationTest`, `DevSessionAbsentInProdIntegrationTest`: session switcher exists in dev/test, 404 in prod
+- `common.exception.ErrorCodeTest`, `common.error.GlobalExceptionHandlerTest`, `ErrorHandlingIntegrationTest`: error catalogue and response shape
+- `common.web.RequestIdFilterTest`, `common.time.BusinessClockTest`, `config.IndentPropertiesTest`
+- `indent.access.AccessPolicyTest` (304 table-driven cases) and `IndentScopeSpecsIntegrationTest`: permission matrix and scope queries
+- `indent.seed.SeedingIntegrationTest`: seeders are complete and idempotent
+- `user.RoleTest`: role parsing and legacy roles
 - `config.ApiDocsIntegrationTest`: OpenAPI spec and Swagger UI are public; bearer scheme is declared
 - `architecture.ArchitectureTest`: 10 ArchUnit rules (only with `-Pquality`)

@@ -21,8 +21,8 @@ cd backend
 ```
 The default `dev` profile (`spring.docker.compose.enabled: true`):
 1. Runs `docker compose up` for PostgreSQL (`postgres:17`) and Adminer, and waits until PostgreSQL is healthy.
-2. Applies the Flyway migrations (`V1`, `V2`, `V3`).
-3. Seeds the demo users.
+2. Applies the Flyway migrations (`V1` to `V4`).
+3. Seeds reference data (departments, indent types, items, stock), the six demo users and 18 sample Indents. Seeding is idempotent.
 
 DevTools restarts the app automatically when you recompile. The database keeps running afterwards; stop it with `docker compose stop`.
 
@@ -42,12 +42,16 @@ Swagger UI is at http://localhost:8080/swagger-ui.html. See [OpenAPI](../technic
 If port 8080 is busy, set `SERVER_PORT=8090` in `.env`.
 
 ## 4. Demo accounts
-| Email | Password | Role |
-|---|---|---|
-| admin@ex.com | Admin@1234 | ADMIN |
-| user1@ex.com | User1@1234 | USER |
-| approver@ex.com | Approver@1234 | APPROVER |
-| store@ex.com | Store@1234 | STORE_KEEPER |
+| Email | Password | Role | Dept |
+|---|---|---|---|
+| amit.patil@ex.com | Emp1@1234 | DEPARTMENT_EMPLOYEE | Production |
+| neha.kulkarni@ex.com | Emp2@1234 | DEPARTMENT_EMPLOYEE | Maintenance |
+| sneha.joshi@ex.com | Head1@1234 | DEPARTMENT_HEAD | Production |
+| soham.kale@ex.com | Purchase@1234 | PURCHASE_EMPLOYEE | – |
+| vikram.rane@ex.com | Store@1234 | STORE_EMPLOYEE | – |
+| rohit.deshmukh@ex.com | Admin@1234 | ADMIN | – |
+
+In dev/test you can also get a token without a password through `/api/dev/session`.
 
 See the [Auth API](../technical/api/auth.md) for curl examples.
 

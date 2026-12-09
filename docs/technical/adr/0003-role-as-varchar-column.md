@@ -7,7 +7,7 @@ Users need roles. The role set is still changing, and the team is designing the 
 
 ## Decision
 - Each user has **one** role, stored in `users.role VARCHAR(50)` and mapped to the Java enum `user.Role` with `@Enumerated(STRING)`.
-- No MySQL `ENUM` type and no roles table.
+- No database `ENUM` type and no roles table.
 
 ## Consequences
 - Adding a role means adding one enum constant, with no migration.

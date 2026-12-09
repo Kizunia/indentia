@@ -8,7 +8,7 @@ sequenceDiagram
     participant Ctl as Controller
     participant S as Service
     participant R as Repository
-    participant DB as MySQL
+    participant DB as PostgreSQL
     C->>F: GET /api/... (Authorization: Bearer <jwt>)
     F->>D: verify signature, exp, iss
     D-->>F: Jwt (sub, role, uid)

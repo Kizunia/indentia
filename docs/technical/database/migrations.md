@@ -15,6 +15,7 @@ Location: `backend/src/main/resources/db/migration/`
 | V1 | `create_users` | auth |
 | V2 | `create_indent_domain` | domain |
 | V3 | `unique_lower_users_email` | auth/domain |
+| V4 | `add_user_department` (`users.department_id`, FK to `department_master`) | auth/domain |
 
 ## Resetting local data
-For Docker Compose: `docker compose down -v` deletes the volume, and the next startup re-runs every migration and re-seeds demo users.
+For Docker Compose: `docker compose down -v` deletes the volume, and the next startup re-runs every migration and re-seeds reference data, demo users and sample Indents (dev/test only).
