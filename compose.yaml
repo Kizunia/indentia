@@ -1,25 +1,25 @@
+
 name: indentia
 
 services:
-  mysql:
-    image: mysql:8.4
-    container_name: indentia-mysql
+  postgres:
+    image: postgres:17
+    container_name: indentia-postgres
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
-      MYSQL_DATABASE: indentia
-      MYSQL_USER: indentia_app
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      POSTGRES_DB: indentia
+      POSTGRES_USER: indentia_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     ports:
-      - "3307:3306"
+      - "5432:5432"
     volumes:
-      - indentia_mysql_data:/var/lib/mysql
+      - indentia_postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$${MYSQL_ROOT_PASSWORD}"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 10
-      start_period: 30s
+      start_period: 10s
 
   adminer:
     image: adminer:latest
@@ -28,13 +28,13 @@ services:
     ports:
       - "8081:8080"
     environment:
-      ADMINER_DEFAULT_SERVER: mysql
+      ADMINER_DEFAULT_SERVER: postgres
     depends_on:
-      mysql:
+      postgres:
         condition: service_healthy
 
   # backend:  (Spring Boot) - to be added
   # frontend: (Next.js)     - to be added
 
 volumes:
-  indentia_mysql_data:
+  indentia_postgres_data:

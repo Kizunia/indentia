@@ -1,0 +1,5 @@
+# Local PostgreSQL override. Activate alongside dev: SPRING_PROFILES_ACTIVE=dev,local
+spring:
+  docker:
+    compose:
+      enabled: false
