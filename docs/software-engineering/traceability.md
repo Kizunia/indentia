@@ -37,4 +37,7 @@ Base package: `backend/src/main/java/com/indentia/backend/`
 | Plan P3: indent API | `indent.web.IndentController`, `ItemController`, `MetaController` | `/api/indents/**`, `/api/items`, `/api/stock`, `/api/meta` | `indent.web.IndentApiIntegrationTest`, `RoleGatingIntegrationTest`, `config.ApiDocsIntegrationTest` |
 | Plan P4: BFF session and login | `frontend/lib/server/*`, `frontend/app/api/session/*`, `frontend/proxy.ts`, `frontend/app/login` | `/login`, `/api/session/*` | Phase 4 walkthrough ([verification](../product-implementation/phase-4-verification.md)) |
 | Plan P4: API client and ProblemDetail | `frontend/lib/client/api.ts`, `frontend/app/api/[...path]` | `/api/*` proxy | `tests/unit/client/api.test.ts` |
+| Plan P5: parity of FR-01 to FR-33 and UC-01 to UC-11 | `frontend/components/*`, `frontend/app/*` | all | [Prototype parity audit](../audits/2026-12-09-prototype-parity.md) |
+| Plan P5: dev auto-login never in prod | `frontend/instrumentation.ts`, `lib/dev-auto-login.ts`, `proxy.ts` | – | `tests/unit/server/dev-auto-login.test.ts` |
+| Plan P5: delivery | `backend/Dockerfile`, `frontend/Dockerfile`, `compose.yaml` (`app` profile), `.github/workflows/ci.yml` | – | [Deployment](../technical/infrastructure/deployment.md) |
 | FR export / BR-16 export scope | `indent.export.ExportService`, `IndentWorkbookWriter`, `ExportFile` | `POST /api/indents/export` | `indent.web.IndentExportIntegrationTest` |

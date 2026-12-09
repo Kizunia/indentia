@@ -10,10 +10,10 @@ Keep the docs in step with the code. See [contributing](guides/contributing.md#d
 | 🧭 [guides/](guides/) | How do I set up and contribute? | [getting started](guides/getting-started.md) |
 | 🗺️ [plan/](plan/README.md) | *What is the roadmap* from prototype to Indentia? Phases, contracts, parity checklist | [plan overview](plan/README.md) |
 | ✅ [product-implementation/](product-implementation/README.md) | *What was built*, per plan phase, and how it was verified | [Phase 1](product-implementation/phase-1-foundation.md) |
-| 🔍 [audits/](audits/README.md) | Code and security reviews, with findings | [latest audit](audits/2026-12-08-initial-backend-audit.md) |
+| 🔍 [audits/](audits/README.md) | Code and security reviews, with findings | [latest audit](audits/2026-12-09-prototype-parity.md) |
 
 ## Quick links
-- [Getting started](guides/getting-started.md) · [Contributing](guides/contributing.md) · [Code style](guides/code-style.md)
+- [Getting started](guides/getting-started.md) · [Contributing](guides/contributing.md) · [Code style](guides/code-style.md) · [Demo script](guides/demo-script.md)
 - [Swagger / OpenAPI](technical/api/openapi.md) · [Profiles](technical/configuration/profiles.md) · [Architecture tests](technical/architecture/architecture-tests.md)
 - [Backend structure](technical/architecture/backend-structure.md) · [Coupling rules](technical/architecture/coupling-rules.md)
 - [Security](technical/security/overview.md) · [Auth API](technical/api/auth.md)

@@ -260,6 +260,9 @@ textarea:focus-visible {
 /* Tables scroll inside their container on narrow screens (NFR-02). */
 .table-scroll {
   overflow-x: auto;
+  /* Containing block for the sr-only spans in cells; without it they escape the
+     scroller and widen the whole page on phones (parity audit, 375 px). */
+  position: relative;
 }
 
 /* Skip link: first focusable element, visible only on focus (NFR-03). */

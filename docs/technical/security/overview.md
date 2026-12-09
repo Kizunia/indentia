@@ -18,4 +18,4 @@
 - **Demo users have known passwords.** Seeding runs only in the `dev` and `test` profiles. The `prod` profile never seeds, even with `APP_SEED_ENABLED=true`.
 - **The API docs are public** in every profile. See [OpenAPI](../api/openapi.md#security-note) for how to turn them off in prod.
 
-Details: [authentication](authentication.md) · [jwt](jwt.md) · [authorization](authorization.md)
+Details: [hardening checklist](hardening.md) · [authentication](authentication.md) · [jwt](jwt.md) · [authorization](authorization.md)

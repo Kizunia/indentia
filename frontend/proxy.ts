@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { devAutoLoginEnabled } from "@/lib/dev-auto-login";
 
 // Dev auto sign-in (plan task 4). A page cannot set cookies, so this runs before the page: when
 // INDENTIA_DEV_AUTO_LOGIN=true and there is no session cookie, it signs in as the sample "dev-admin" user through
@@ -7,7 +8,7 @@ import { NextResponse, type NextRequest } from "next/server";
 const COOKIE = "indentia_session";
 
 export async function proxy(request: NextRequest) {
-  if (process.env.INDENTIA_DEV_AUTO_LOGIN !== "true" || request.cookies.has(COOKIE)) return NextResponse.next();
+  if (!devAutoLoginEnabled(process.env) || request.cookies.has(COOKIE)) return NextResponse.next();
 
   const backend = (process.env.BACKEND_URL ?? "http://localhost:8080").replace(/\/+$/, "");
   try {

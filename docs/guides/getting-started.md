@@ -46,6 +46,12 @@ npm run dev        # http://localhost:3000
 ```
 In dev, `INDENTIA_DEV_AUTO_LOGIN=true` signs you in as Dev Admin; use **Signed in as (dev)** in the side navigation to switch user, or **Sign out** and use `/login` with the demo accounts below. Details: [frontend README](../../frontend/README.md).
 
+### Or run everything in containers
+```bash
+docker compose --profile app up --build   # PostgreSQL, backend, frontend; then open http://localhost:3000
+```
+Sign in at `/login` with a demo account (section 5). See [Docker Compose](../technical/infrastructure/docker-compose.md).
+
 ## 4. Explore the API
 Swagger UI is at http://localhost:8080/swagger-ui.html. See [OpenAPI](../technical/api/openapi.md) for how to authorize.
 
