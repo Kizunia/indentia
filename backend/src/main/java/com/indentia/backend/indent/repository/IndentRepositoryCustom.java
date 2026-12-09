@@ -11,4 +11,7 @@ public interface IndentRepositoryCustom {
 
     /** The distinct {@code created_by} values (emails) of the indents matching {@code spec}, in ascending order. */
     List<String> findDistinctCreators(Specification<Indent> spec);
+
+    /** The ids of the indents matching {@code spec}, newest first ({@code indent_date DESC, id DESC}). Ids only: cheap for any size. */
+    List<Long> findIdsNewestFirst(Specification<Indent> spec);
 }

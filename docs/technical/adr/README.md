@@ -20,6 +20,7 @@ An ADR records one significant decision. ADRs are **immutable** once accepted. T
 | [0014](0014-closed-error-catalogue.md) | Closed error catalogue also covers framework errors | Accepted |
 | [0015](0015-ordered-seeders-and-department-directory.md) | Ordered seeders and the DepartmentDirectory seam | Accepted |
 | [0016](0016-write-lock-rereads-the-row.md) | The write lock re-reads the row instead of refreshing it | Accepted |
+| [0017](0017-export-temp-file-then-stream.md) | Export: write a temp file first, then stream it | Accepted |
 
 ## Template
 ```markdown

@@ -8,10 +8,8 @@ Two layers. Coarse route rules live in `security.SecurityConfig` (first match wi
 | `GET/POST /api/dev/session` | Public, but exists only in dev/test profiles |
 | `/actuator/health/**` | Public |
 | `/swagger-ui.html`, `/swagger-ui/**`, `/v3/api-docs/**` | Public ([OpenAPI](../api/openapi.md)) |
-| `/api/admin/**`, `/api/demo/admin` | ADMIN |
-| `/api/demo/approver` | APPROVER, ADMIN |
-| `/api/demo/store` | STORE_KEEPER, ADMIN |
-| Everything else | Any authenticated user |
+| `/api/admin/**` | ADMIN (reserved; no routes yet) |
+| Everything else under `/api/**` | Any authenticated user; the service then applies the permission matrix per action |
 
 ## Per-Indent access (`indent.access`)
 | Class | Job |

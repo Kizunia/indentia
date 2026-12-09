@@ -48,26 +48,38 @@ public class IndentMapper {
     }
 
     public IndentDetailResponse toDetail(CurrentUser user, Indent indent) {
-        IndentSummaryResponse summary = toSummaries(user, List.of(indent)).get(0);
-        List<IndentDetail> details = indent.getDetails();
-        List<IndentLineResponse> lines = IntStream.range(0, details.size())
-                .mapToObj(i -> toLine(indent, details.get(i), i + 1))
-                .toList();
-        return new IndentDetailResponse(
-                summary.indentNumber(),
-                summary.version(),
-                summary.indentType(),
-                summary.department(),
-                summary.status(),
-                summary.indentDate(),
-                summary.indentTime(),
-                summary.createdBy(),
-                summary.remark(),
-                summary.itemCount(),
-                summary.createdAt(),
-                summary.submittedAt(),
-                summary.permissions(),
-                lines);
+        return toDetails(user, List.of(indent)).get(0);
+    }
+
+    /** Full responses for several indents, with one batched lookup of the creators' names. */
+    public List<IndentDetailResponse> toDetails(CurrentUser user, Collection<Indent> indents) {
+        List<Indent> ordered = List.copyOf(indents);
+        List<IndentSummaryResponse> summaries = toSummaries(user, ordered);
+        List<IndentDetailResponse> result = new ArrayList<>();
+        for (int n = 0; n < ordered.size(); n++) {
+            Indent indent = ordered.get(n);
+            IndentSummaryResponse summary = summaries.get(n);
+            List<IndentDetail> details = indent.getDetails();
+            List<IndentLineResponse> lines = IntStream.range(0, details.size())
+                    .mapToObj(i -> toLine(indent, details.get(i), i + 1))
+                    .toList();
+            result.add(new IndentDetailResponse(
+                    summary.indentNumber(),
+                    summary.version(),
+                    summary.indentType(),
+                    summary.department(),
+                    summary.status(),
+                    summary.indentDate(),
+                    summary.indentTime(),
+                    summary.createdBy(),
+                    summary.remark(),
+                    summary.itemCount(),
+                    summary.createdAt(),
+                    summary.submittedAt(),
+                    summary.permissions(),
+                    lines));
+        }
+        return result;
     }
 
     public List<IndentSummaryResponse> toSummaries(CurrentUser user, Collection<Indent> indents) {

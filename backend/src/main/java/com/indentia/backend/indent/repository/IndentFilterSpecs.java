@@ -49,6 +49,11 @@ public final class IndentFilterSpecs {
         return Specification.allOf(all);
     }
 
+    /** The indent number is one of {@code numbers} (an explicit selection). */
+    public static Specification<Indent> numberIn(java.util.Collection<String> numbers) {
+        return (root, query, cb) -> root.get("indentNumber").in(numbers);
+    }
+
     /** The indent number equals {@code term} (the match that is listed first). */
     public static Specification<Indent> numberEquals(String term) {
         return (root, query, cb) -> cb.equal(root.get("indentNumber"), term);

@@ -45,6 +45,10 @@ public interface IndentRepository
     @EntityGraph(attributePaths = {"indentType", "department"})
     Page<Indent> findAll(Specification<Indent> spec, Pageable pageable);
 
+    /** Full indents for the export: masters, lines and the lines' departments; the caller restores the order. */
+    @EntityGraph(attributePaths = {"indentType", "department", "details", "details.department", "details.item"})
+    List<Indent> findAllByIdIn(java.util.Collection<Long> ids);
+
     /** One indent by its number, with its masters, lines and the lines' masters (one query). */
     @EntityGraph(attributePaths = {"indentType", "department", "details", "details.item", "details.department"})
     Optional<Indent> findOne(Specification<Indent> spec);

@@ -57,12 +57,8 @@ class SecurityConfig {
                         .permitAll()
                         .requestMatchers(API_DOCS_PATHS)
                         .permitAll()
-                        .requestMatchers("/api/admin/**", "/api/demo/admin")
+                        .requestMatchers("/api/admin/**")
                         .hasRole("ADMIN")
-                        .requestMatchers("/api/demo/approver")
-                        .hasAnyRole("APPROVER", "ADMIN")
-                        .requestMatchers("/api/demo/store")
-                        .hasAnyRole("STORE_KEEPER", "ADMIN")
                         .anyRequest()
                         .authenticated())
                 .oauth2ResourceServer(

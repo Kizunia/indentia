@@ -238,6 +238,7 @@ public class IndentCommandService {
     /** Removes a line, but never the last one ({@code INDENT_EMPTY}, checked after the row lock). */
     @Transactional
     public IndentDetailResponse deleteLine(CurrentUser user, String indentNumber, Long lineId, String version) {
+        requireVersion(version);
         Indent indent = loadForEdit(user, indentNumber);
         indent = lock.lockForWrite(indent, version);
         IndentDetail line = findLine(indent, lineId);
@@ -255,6 +256,7 @@ public class IndentCommandService {
     /** The only way an indent leaves Draft. Re-reads stock for every line and stores it. */
     @Transactional
     public IndentDetailResponse submit(CurrentUser user, String indentNumber, String version) {
+        requireVersion(version);
         Indent indent = loadVisible(user, indentNumber);
         policy.authorize(user, Action.SUBMIT, authorizable(indent));
         Map<Long, StockEntry> stock = stockProvider.getStock(
@@ -277,6 +279,7 @@ public class IndentCommandService {
     /** Removes a Draft and its lines for good. Its number is never reused: the counter only moves forward. */
     @Transactional
     public void delete(CurrentUser user, String indentNumber, String version) {
+        requireVersion(version);
         Indent indent = loadVisible(user, indentNumber);
         policy.authorize(user, Action.DELETE, authorizable(indent));
         indent = lock.lockForWrite(indent, version);
@@ -358,5 +361,11 @@ public class IndentCommandService {
 
     private static void logTransition(Indent indent, IndentStatus from, IndentStatus to, CurrentUser user) {
         log.info("indent_status number={} from={} to={} actor={}", indent.getIndentNumber(), from, to, user.email());
+    }
+
+    private static void requireVersion(String version) {
+        if (version == null || version.isBlank()) {
+            throw AppException.validation("version", "Version is required.");
+        }
     }
 }

@@ -7,9 +7,9 @@ Base package: `backend/src/main/java/com/indentia/backend/`
 | Requirement | Package / class | Endpoint | Test |
 |---|---|---|---|
 | FR-A01 Sign in | `auth.AuthController`, `auth.AuthService`, `security.JwtTokenService` | `POST /api/auth/login` | `auth.AuthFlowIntegrationTest` |
-| FR-A02 Roles | `user.Role`, `user.User`, `db/migration/V1__create_users.sql` | – | `AuthFlowIntegrationTest.roleGating` |
+| FR-A02 Roles | `user.Role`, `user.User`, `db/migration/V1__create_users.sql` | – | `indent.web.RoleGatingIntegrationTest` |
 | FR-A03 Current user | `auth.AuthController#me`, `user.UserService` | `GET /api/auth/me` | `AuthFlowIntegrationTest.meReturnsCurrentUser` |
-| FR-A04 Role-based access | `security.SecurityConfig`, `demo.DemoController` | `/api/demo/*` | `AuthFlowIntegrationTest.roleGating` |
+| FR-A04 Role-based access | `security.SecurityConfig`, `indent.access` | `/api/indents` | `indent.web.RoleGatingIntegrationTest` |
 | FR-A05 Health | Actuator | `GET /actuator/health` | `AuthFlowIntegrationTest.healthIsPublic` |
 | FR-A06 API docs | `config.OpenApiConfig`, `@Tag`/`@Operation` on controllers | `/swagger-ui.html`, `/v3/api-docs` | `config.ApiDocsIntegrationTest` |
 | FR-22 Errors | `common.error.GlobalExceptionHandler`, `security.ProblemDetailSecurityHandler` | all | `loginWithWrongPasswordReturns401Problem` |
@@ -34,3 +34,5 @@ Base package: `backend/src/main/java/com/indentia/backend/`
 | FR-07 Current stock | `ItemService#stock`, `StockService` | – | `ItemMetaMeIntegrationTest`, `StockServiceTest` |
 | Plan P2: `GET /api/me` | `indent.MeController`, `MeService` | `GET /api/me` | `ItemMetaMeIntegrationTest.me…` |
 | Plan P2: version token | `Indent#markUpdated`, `VersionToken`, `IndentLock` | – | `DomainPureTest`, `IndentEditIntegrationTest` |
+| Plan P3: indent API | `indent.web.IndentController`, `ItemController`, `MetaController` | `/api/indents/**`, `/api/items`, `/api/stock`, `/api/meta` | `indent.web.IndentApiIntegrationTest`, `RoleGatingIntegrationTest`, `config.ApiDocsIntegrationTest` |
+| FR export / BR-16 export scope | `indent.export.ExportService`, `IndentWorkbookWriter`, `ExportFile` | `POST /api/indents/export` | `indent.web.IndentExportIntegrationTest` |

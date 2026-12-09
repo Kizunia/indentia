@@ -37,5 +37,9 @@ cd backend
   - `ItemMetaMeIntegrationTest`: item search, stock lookup, meta, `GET /api/me`
   - `IndentDuplicatesAllowedIntegrationTest`, `StockProviderSeamIntegrationTest`: the duplicate flag and the replaceable stock source
 - `indent.service.DomainPureTest`, `StockServiceTest`, `ItemServiceTest`: pure helpers and the stock provider
-- `config.ApiDocsIntegrationTest`: OpenAPI spec and Swagger UI are public; bearer scheme is declared
+- `indent.web.*` (Phase 3; own Spring context and database, `app.test.context=api`, base class `ApiIntegrationTest`):
+  - `IndentApiIntegrationTest`: every route (2xx, 400, 401, 403, 404, 409) with the ProblemDetail shape
+  - `IndentExportIntegrationTest`: the `.xlsx` read back with POI, scope, formula guard, a 5,000-line export
+  - `RoleGatingIntegrationTest`: role gating on real endpoints
+- `config.ApiDocsIntegrationTest`: OpenAPI spec and Swagger UI are public; bearer scheme is declared; the new endpoints are listed
 - `architecture.ArchitectureTest`: 10 ArchUnit rules (only with `-Pquality`)

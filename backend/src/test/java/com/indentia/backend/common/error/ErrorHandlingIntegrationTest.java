@@ -33,7 +33,7 @@ class ErrorHandlingIntegrationTest extends SeededIntegrationTest {
     @Test
     void wrongRoleIsForbiddenWithTheCatalogueTexts() throws Exception {
         String employee = login("amit.patil@ex.com", "Emp1@1234");
-        mvc.perform(get("/api/demo/admin").header("Authorization", bearer(employee)))
+        mvc.perform(get("/api/admin/anything").header("Authorization", bearer(employee)))
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.code").value("FORBIDDEN"))
                 .andExpect(jsonPath("$.title").value("Not allowed"))

@@ -15,6 +15,7 @@
 	<description>Backend API for the Indentia Organize Indent System</description>
 
 	<properties>
+		<poi.version>5.5.1</poi.version>
 		<java.version>25</java.version>
 		<springdoc.version>3.2.0</springdoc.version>
 		<spotless.version>3.12.0</spotless.version>
@@ -25,6 +26,12 @@
 	</properties>
 
 	<dependencies>
+		<!-- Excel export (ADR 0013): SXSSF streams rows to disk, so memory stays flat -->
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>${poi.version}</version>
+		</dependency>
 		<!-- Web & validation -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

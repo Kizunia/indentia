@@ -35,6 +35,35 @@ class ApiDocsIntegrationTest {
     }
 
     @Test
+    void indentItemStockAndMetaEndpointsAreDocumented() throws Exception {
+        mvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.paths['/api/meta'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/indents'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/indents'].post").exists())
+                .andExpect(jsonPath("$.paths['/api/indents/creators'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/indents/next-number'].get").exists())
+                .andExpect(
+                        jsonPath("$.paths['/api/indents/{indentNumber}'].get").exists())
+                .andExpect(
+                        jsonPath("$.paths['/api/indents/{indentNumber}'].patch").exists())
+                .andExpect(jsonPath("$.paths['/api/indents/{indentNumber}'].delete")
+                        .exists())
+                .andExpect(jsonPath("$.paths['/api/indents/{indentNumber}/items'].post")
+                        .exists())
+                .andExpect(jsonPath("$.paths['/api/indents/{indentNumber}/items/{lineId}'].patch")
+                        .exists())
+                .andExpect(jsonPath("$.paths['/api/indents/{indentNumber}/items/{lineId}'].delete")
+                        .exists())
+                .andExpect(jsonPath("$.paths['/api/indents/{indentNumber}/submit'].post")
+                        .exists())
+                .andExpect(jsonPath("$.paths['/api/indents/export'].post").exists())
+                .andExpect(jsonPath("$.paths['/api/items'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/stock'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/me'].get").exists());
+    }
+
+    @Test
     void swaggerUiIsPublic() throws Exception {
         mvc.perform(get("/swagger-ui/index.html")).andExpect(status().isOk());
     }

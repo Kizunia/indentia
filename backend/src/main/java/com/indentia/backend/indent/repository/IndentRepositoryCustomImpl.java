@@ -20,6 +20,20 @@ class IndentRepositoryCustomImpl implements IndentRepositoryCustom {
     }
 
     @Override
+    public List<Long> findIdsNewestFirst(Specification<Indent> spec) {
+        CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+        CriteriaQuery<Long> query = cb.createQuery(Long.class);
+        Root<Indent> root = query.from(Indent.class);
+        query.select(root.<Long>get("id"));
+        var predicate = spec.toPredicate(root, query, cb);
+        if (predicate != null) {
+            query.where(predicate);
+        }
+        query.orderBy(cb.desc(root.get("indentDate")), cb.desc(root.get("id")));
+        return entityManager.createQuery(query).getResultList();
+    }
+
+    @Override
     public List<String> findDistinctCreators(Specification<Indent> spec) {
         CriteriaBuilder cb = entityManager.getCriteriaBuilder();
         CriteriaQuery<String> query = cb.createQuery(String.class);
