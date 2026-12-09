@@ -8,8 +8,12 @@ import jakarta.persistence.EntityManager;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.indentia.backend.config.IndentProperties;
+
 /**
  * Generates concurrency-safe business codes backed by PostgreSQL sequences and counter tables.
+ * An indent number is {@code <prefix>YYYYMMDD-####} with a counter per day; the prefix is
+ * {@code app.indent.indent-number-prefix} (PROVISIONAL, DEC-010).
  */
 @Service
 public class CodeGeneratorService {
@@ -17,9 +21,11 @@ public class CodeGeneratorService {
     private static final DateTimeFormatter INDENT_DATE_FORMAT = DateTimeFormatter.BASIC_ISO_DATE;
 
     private final EntityManager entityManager;
+    private final IndentProperties properties;
 
-    public CodeGeneratorService(EntityManager entityManager) {
+    public CodeGeneratorService(EntityManager entityManager, IndentProperties properties) {
         this.entityManager = entityManager;
+        this.properties = properties;
     }
 
     @Transactional
@@ -40,6 +46,7 @@ public class CodeGeneratorService {
                         DO UPDATE SET last_value = indent_number_counter.last_value + 1
                         RETURNING last_value
                         """).setParameter(1, indentDate).getSingleResult();
-        return String.format("IND-%s-%04d", indentDate.format(INDENT_DATE_FORMAT), seq.longValue());
+        return String.format(
+                "%s%s-%04d", properties.indentNumberPrefix(), indentDate.format(INDENT_DATE_FORMAT), seq.longValue());
     }
 }

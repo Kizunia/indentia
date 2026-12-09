@@ -14,4 +14,7 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
     Optional<Item> findByItemCode(String itemCode);
 
     boolean existsByItemCode(String itemCode);
+
+    /** Item names are not unique in the schema; the sample-data seeder matches on the first one. */
+    Optional<Item> findFirstByItemName(String itemName);
 }

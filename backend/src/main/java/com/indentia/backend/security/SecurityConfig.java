@@ -45,6 +45,12 @@ class SecurityConfig {
                 .formLogin(form -> form.disable())
                 .authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.POST, "/api/auth/login")
                         .permitAll()
+                        // Public so a developer can pick a user before having a session. The controller exists
+                        // only in the dev/test profiles; under prod these paths answer 404.
+                        .requestMatchers(HttpMethod.GET, "/api/dev/session")
+                        .permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/dev/session")
+                        .permitAll()
                         .requestMatchers("/actuator/health", "/actuator/health/**")
                         .permitAll()
                         .requestMatchers("/error")

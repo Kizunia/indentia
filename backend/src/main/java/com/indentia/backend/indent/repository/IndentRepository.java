@@ -1,5 +1,7 @@
 package com.indentia.backend.indent.repository;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -7,6 +9,7 @@ import jakarta.persistence.LockModeType;
 
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -14,9 +17,12 @@ import org.springframework.data.repository.query.Param;
 import com.indentia.backend.indent.entity.Indent;
 import com.indentia.backend.indent.enums.IndentStatus;
 
-public interface IndentRepository extends JpaRepository<Indent, Long> {
+public interface IndentRepository extends JpaRepository<Indent, Long>, JpaSpecificationExecutor<Indent> {
 
     Optional<Indent> findByIndentNumber(String indentNumber);
+
+    /** Used by the sample-data seeder to recognise an indent it already created. */
+    boolean existsByIndentDateAndIndentTimeAndCreatedBy(LocalDate indentDate, LocalTime indentTime, String createdBy);
 
     List<Indent> findAllByStatusOrderByIndentDateDescIdDesc(IndentStatus status);
 
