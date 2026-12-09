@@ -8,6 +8,7 @@ Keep the docs in step with the code. See [contributing](guides/contributing.md#d
 | 📐 [software-engineering/](software-engineering/README.md) | Formal requirements, use cases, traceability | [SRS summary](software-engineering/srs/srs-v2-summary.md) |
 | ⚙️ [technical/](technical/README.md) | *How* is it built and run? | [system overview](technical/architecture/system-overview.md) |
 | 🧭 [guides/](guides/) | How do I set up and contribute? | [getting started](guides/getting-started.md) |
+| 🗺️ [plan/](plan/README.md) | *What is the roadmap* from prototype to Indentia? Phases, contracts, parity checklist | [plan overview](plan/README.md) |
 | 🔍 [audits/](audits/README.md) | Code and security reviews, with findings | [latest audit](audits/2026-12-08-initial-backend-audit.md) |
 
 ## Quick links

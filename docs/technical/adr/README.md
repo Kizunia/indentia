@@ -10,6 +10,13 @@ An ADR records one significant decision. ADRs are **immutable** once accepted. T
 | [0004](0004-flyway-for-schema-migrations.md) | Flyway owns the schema | Accepted |
 | [0005](0005-palantir-java-format.md) | Palantir Java Format via Spotless (warn-only) | Accepted |
 | [0006](0006-dev-prod-profiles.md) | dev/prod profiles, YAML config, Docker Compose integration | Accepted |
+| [0007](0007-prototype-parity-is-the-contract.md) | Prototype parity is the functional contract | Accepted |
+| [0008](0008-roles-departments-permission-matrix.md) | Roles, user department and permission matrix | Accepted |
+| [0009](0009-error-model.md) | Error model: ProblemDetail with code, fieldErrors and requestId | Accepted |
+| [0010](0010-version-token-from-updated-at.md) | Version token derived from updated_at | Accepted |
+| [0011](0011-frontend-ssr-bff-cookie.md) | Frontend: Next.js SSR with a BFF cookie | Accepted |
+| [0012](0012-created-by-stores-email.md) | created_by stores the creator's email | Accepted |
+| [0013](0013-excel-export-apache-poi.md) | Excel export with Apache POI | Accepted |
 
 ## Template
 ```markdown

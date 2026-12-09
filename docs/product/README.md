@@ -9,6 +9,6 @@ What the business needs, in business terms. These docs say nothing about how the
 | [features/](features/) | One page per capability, linked to FR ids |
 | [rules/](rules/) | Business rules, validation rules, roles and permissions |
 | [workflows/](workflows/) | End-to-end business flows |
-| [decisions/](decisions/) | Open questions, assumptions and constraints |
+| [decisions/](decisions/) | Open questions, assumptions, constraints, [schema constraints](decisions/schema-constraints.md) |
 
 Source of truth: [SRS v2.0](../software-engineering/srs/srs-v2-summary.md).
