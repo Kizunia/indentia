@@ -2,29 +2,39 @@
 
 ## Prerequisites
 - JDK 25
-- Docker (with Compose)
+- Either Docker (with Compose) **or** a locally installed PostgreSQL 17+ server
 - Optional: `jq` for the curl examples
 
 ## 1. Configure
 ```bash
 cp .env.example .env
-# Set MYSQL_ROOT_PASSWORD and MYSQL_PASSWORD.
+# Set POSTGRES_PASSWORD (and DB_URL / DB_USERNAME / DB_PASSWORD if using local PostgreSQL).
 # Set JWT_SECRET to the output of: openssl rand -base64 48
 ```
 
-## 2. Run the backend (starts the database too)
+## 2. Run the backend
+
+### Option A — Docker Compose workflow (team default)
 ```bash
 cd backend
 ./mvnw spring-boot:run
 ```
-The default `dev` profile does this in order:
-1. Runs `docker compose up` for MySQL and Adminer, and waits until MySQL is healthy.
-2. Applies the Flyway migrations.
+The default `dev` profile (`spring.docker.compose.enabled: true`):
+1. Runs `docker compose up` for PostgreSQL (`postgres:17`) and Adminer, and waits until PostgreSQL is healthy.
+2. Applies the Flyway migrations (`V1`, `V2`, `V3`).
 3. Seeds the demo users.
 
 DevTools restarts the app automatically when you recompile. The database keeps running afterwards; stop it with `docker compose stop`.
 
-Adminer is at http://localhost:8081 (server `mysql`, user `indentia_app`, database `indentia`). To start only the database, run `docker compose up -d`.
+Adminer is at http://localhost:8081 (server `postgres`, user `indentia_app`, database `indentia`). To start only the database, run `docker compose up -d`.
+
+### Option B — Local PostgreSQL workflow (without Docker)
+If you run PostgreSQL locally (e.g., on `localhost:5432` with database `indentia` and pgAdmin), activate the `local` profile alongside `dev`:
+```bash
+cd backend
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev,local
+```
+Alternatively, set `SPRING_PROFILES_ACTIVE=dev,local` or `SPRING_DOCKER_COMPOSE_ENABLED=false` in your local `.env`.
 
 ## 3. Explore the API
 Swagger UI is at http://localhost:8080/swagger-ui.html. See [OpenAPI](../technical/api/openapi.md) for how to authorize.
@@ -44,7 +54,7 @@ See the [Auth API](../technical/api/auth.md) for curl examples.
 ## 5. Run the tests
 ```bash
 cd backend
-./mvnw test              # needs Docker (Testcontainers)
+./mvnw test              # full suite (integration tests require Docker / Testcontainers)
 ./mvnw -Pquality verify  # + architecture rules + formatting check
 ```
 Before committing, run `./mvnw spotless:apply`. See [code style](code-style.md).

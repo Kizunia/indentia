@@ -3,7 +3,13 @@ package com.indentia.backend.indent.repository;
 import java.util.List;
 import java.util.Optional;
 
+import jakarta.persistence.LockModeType;
+
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import com.indentia.backend.indent.entity.Indent;
 import com.indentia.backend.indent.enums.IndentStatus;
@@ -13,4 +19,14 @@ public interface IndentRepository extends JpaRepository<Indent, Long> {
     Optional<Indent> findByIndentNumber(String indentNumber);
 
     List<Indent> findAllByStatusOrderByIndentDateDescIdDesc(IndentStatus status);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT i FROM Indent i WHERE i.id = :id")
+    Optional<Indent> findByIdForUpdate(@Param("id") Long id);
+
+    @EntityGraph(attributePaths = {"indentType", "department", "details", "details.item", "details.department"})
+    Optional<Indent> findWithDetailsById(Long id);
+
+    @EntityGraph(attributePaths = {"indentType", "department", "details", "details.item", "details.department"})
+    List<Indent> findAllWithDetailsByStatusOrderByIndentDateDescIdDesc(IndentStatus status);
 }

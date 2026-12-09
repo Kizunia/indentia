@@ -4,7 +4,8 @@ spring:
     compose:
       # Starts PostgreSQL from the repo-root compose.yaml when the app starts (run from backend/).
       # The datasource is then wired automatically from the running container.
-      enabled: false
+      # Local PostgreSQL users: activate the "local" profile (dev,local) or set SPRING_DOCKER_COMPOSE_ENABLED=false in .env.
+      enabled: ${SPRING_DOCKER_COMPOSE_ENABLED:true}
       file: ../compose.yaml
       lifecycle-management: start-only # leave the DB running when the app stops
 

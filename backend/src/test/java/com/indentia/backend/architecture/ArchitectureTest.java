@@ -28,7 +28,10 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
 class ArchitectureTest {
 
     private static final String[] FEATURE_PACKAGES = {
-        "com.indentia.backend.auth..", "com.indentia.backend.user..", "com.indentia.backend.demo.."
+        "com.indentia.backend.auth..",
+        "com.indentia.backend.user..",
+        "com.indentia.backend.demo..",
+        "com.indentia.backend.indent.."
     };
 
     @ArchTest

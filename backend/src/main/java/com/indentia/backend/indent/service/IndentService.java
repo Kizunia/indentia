@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.indentia.backend.common.exception.BusinessRuleException;
 import com.indentia.backend.common.exception.ResourceNotFoundException;
 import com.indentia.backend.indent.dto.CreateIndentCommand;
+import com.indentia.backend.indent.dto.DraftDetailUpdate;
 import com.indentia.backend.indent.dto.IndentDetailInput;
 import com.indentia.backend.indent.dto.UpdateIndentCommand;
 import com.indentia.backend.indent.entity.Department;
@@ -26,6 +27,8 @@ import com.indentia.backend.indent.repository.ItemRepository;
 
 @Service
 public class IndentService {
+
+    private static final int MAX_QUANTITY_SCALE = 3;
 
     private final IndentRepository indentRepository;
     private final IndentTypeRepository indentTypeRepository;
@@ -76,25 +79,34 @@ public class IndentService {
 
     @Transactional
     public Indent updateDraftIndent(Long indentId, UpdateIndentCommand command) {
-        Indent indent = getIndent(indentId);
+        if (command == null || command.details() == null || command.details().isEmpty()) {
+            throw new BusinessRuleException("An indent must contain at least one detail row");
+        }
+
+        Indent indent = getIndentForUpdate(indentId);
         ensureDraft(indent, "Submitted indents cannot be edited");
 
-        validateIndentHeader(command.indentTypeId(), command.indentDate(), command.departmentId(), command.createdBy());
-        validateDetailListNotEmpty(command.details());
+        for (DraftDetailUpdate update : command.details()) {
+            if (update == null || update.detailId() == null) {
+                throw new BusinessRuleException("Detail ID is required when updating draft details");
+            }
+            IndentDetail detail = indent.getDetails().stream()
+                    .filter(d -> update.detailId().equals(d.getId()))
+                    .findFirst()
+                    .orElseThrow(() -> new ResourceNotFoundException("IndentDetail", update.detailId()));
 
-        indent.setIndentType(getActiveIndentType(command.indentTypeId()));
-        indent.setIndentDate(command.indentDate());
-        indent.setIndentTime(command.indentTime() != null ? command.indentTime() : indent.getIndentTime());
-        indent.setDepartment(getActiveDepartment(command.departmentId()));
-        indent.setCreatedBy(command.createdBy().trim());
-        indent.setRemark(command.remark());
+            validateRequiredQuantity(update.requiredQuantity());
+            if (update.requiredDate() == null) {
+                throw new BusinessRuleException("Required date is required for indent detail");
+            }
+            if (update.unit() == null || update.unit().isBlank()) {
+                throw new BusinessRuleException("Unit is required for indent detail");
+            }
 
-        List<IndentDetail> existingDetails = List.copyOf(indent.getDetails());
-        for (IndentDetail existing : existingDetails) {
-            indent.removeDetail(existing);
-        }
-        for (IndentDetailInput detailInput : command.details()) {
-            indent.addDetail(buildDetail(detailInput));
+            detail.setPurpose(update.purpose());
+            detail.setRequiredQuantity(update.requiredQuantity());
+            detail.setRequiredDate(update.requiredDate());
+            detail.setUnit(update.unit().trim());
         }
 
         return indentRepository.save(indent);
@@ -102,7 +114,7 @@ public class IndentService {
 
     @Transactional
     public Indent addDetailToDraft(Long indentId, IndentDetailInput detailInput) {
-        Indent indent = getIndent(indentId);
+        Indent indent = getIndentForUpdate(indentId);
         ensureDraft(indent, "Submitted indents cannot be edited");
         indent.addDetail(buildDetail(detailInput));
         return indentRepository.save(indent);
@@ -110,17 +122,17 @@ public class IndentService {
 
     @Transactional
     public Indent removeDetailFromDraft(Long indentId, Long detailId) {
-        Indent indent = getIndent(indentId);
+        Indent indent = getIndentForUpdate(indentId);
         ensureDraft(indent, "Submitted indents cannot be edited");
-
-        if (indent.getDetails().size() <= 1) {
-            throw new BusinessRuleException("The last detail row of an indent cannot be deleted");
-        }
 
         IndentDetail target = indent.getDetails().stream()
                 .filter(d -> detailId.equals(d.getId()))
                 .findFirst()
                 .orElseThrow(() -> new ResourceNotFoundException("IndentDetail", detailId));
+
+        if (indent.getDetails().size() <= 1) {
+            throw new BusinessRuleException("The last detail row of an indent cannot be deleted");
+        }
 
         indent.removeDetail(target);
         return indentRepository.save(indent);
@@ -128,7 +140,7 @@ public class IndentService {
 
     @Transactional
     public Indent submitIndent(Long indentId) {
-        Indent indent = getIndent(indentId);
+        Indent indent = getIndentForUpdate(indentId);
         ensureDraft(indent, "Submitted indents cannot be submitted again");
 
         if (indent.getDetails().isEmpty()) {
@@ -141,18 +153,26 @@ public class IndentService {
 
     @Transactional
     public void deleteIndent(Long indentId) {
-        Indent indent = getIndent(indentId);
+        Indent indent = getIndentForUpdate(indentId);
         indentRepository.delete(indent);
     }
 
     @Transactional(readOnly = true)
     public Indent getIndent(Long indentId) {
-        return indentRepository.findById(indentId).orElseThrow(() -> new ResourceNotFoundException("Indent", indentId));
+        return indentRepository
+                .findWithDetailsById(indentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Indent", indentId));
     }
 
     @Transactional(readOnly = true)
     public List<Indent> getIndentsByStatus(IndentStatus status) {
-        return indentRepository.findAllByStatusOrderByIndentDateDescIdDesc(status);
+        return indentRepository.findAllWithDetailsByStatusOrderByIndentDateDescIdDesc(status);
+    }
+
+    private Indent getIndentForUpdate(Long indentId) {
+        return indentRepository
+                .findByIdForUpdate(indentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Indent", indentId));
     }
 
     private IndentDetail buildDetail(IndentDetailInput input) {
@@ -168,9 +188,7 @@ public class IndentService {
         if (input.requiredDate() == null) {
             throw new BusinessRuleException("Required date is required for indent detail");
         }
-        if (input.requiredQuantity() == null || input.requiredQuantity().compareTo(BigDecimal.ZERO) <= 0) {
-            throw new BusinessRuleException("Required quantity must be greater than zero");
-        }
+        validateRequiredQuantity(input.requiredQuantity());
 
         Item item = itemRepository
                 .findById(input.itemId())
@@ -182,8 +200,12 @@ public class IndentService {
         Department detailDepartment = getActiveDepartment(input.departmentId());
         BigDecimal currentStock = stockService.getCurrentQuantity(item.getItemCode());
 
-        return new IndentDetail(
+        IndentDetail detail = new IndentDetail(
                 item, detailDepartment, input.purpose(), currentStock, input.requiredQuantity(), input.requiredDate());
+        if (input.unit() != null && !input.unit().isBlank()) {
+            detail.setUnit(input.unit().trim());
+        }
+        return detail;
     }
 
     private IndentType getActiveIndentType(Long indentTypeId) {
@@ -209,6 +231,15 @@ public class IndentService {
     private static void ensureDraft(Indent indent, String message) {
         if (indent.getStatus() != IndentStatus.DRAFT) {
             throw new BusinessRuleException(message);
+        }
+    }
+
+    private static void validateRequiredQuantity(BigDecimal requiredQuantity) {
+        if (requiredQuantity == null || requiredQuantity.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new BusinessRuleException("Required quantity must be greater than zero");
+        }
+        if (requiredQuantity.stripTrailingZeros().scale() > MAX_QUANTITY_SCALE) {
+            throw new BusinessRuleException("Required quantity must have at most 3 decimal places");
         }
     }
 

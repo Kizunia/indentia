@@ -9,29 +9,23 @@ backend/src/main/java/com/indentia/backend/
 ├── security/    SecurityConfig, JwtConfig, JwtTokenService, ProblemDetailSecurityHandler, SecurityConstants
 ├── auth/        AuthController, AuthService, dto/
 ├── user/        User, Role, UserRepository, UserService, AppUserDetailsService, AppUserPrincipal, dto/, seed/
+├── indent/      entity/, enums/, repository/, service/, dto/ (domain persistence layer)
 ├── demo/        DemoController (sample role-gated routes; delete when real features exist)
-└── common/      error/GlobalExceptionHandler, exception/ (shared exceptions)
+└── common/      error/GlobalExceptionHandler, exception/ (ResourceNotFoundException, BusinessRuleException)
 
 backend/src/main/resources/
 ├── application.yml          shared config
-├── application-dev.yml      dev profile (default)
+├── application-dev.yml      dev profile (default, Docker Compose enabled)
+├── application-local.yml    local PostgreSQL override (use with dev,local)
 ├── application-prod.yml     prod profile
-└── db/migration/            V1__create_users.sql
+└── db/migration/            V1__create_users.sql, V2__create_indent_domain.sql, V3__unique_lower_users_email.sql
 
 backend/src/test/java/com/indentia/backend/
 ├── TestcontainersConfiguration.java
 ├── architecture/ArchitectureTest.java   ArchUnit rules (-Pquality)
 ├── auth/AuthFlowIntegrationTest.java
-└── config/ApiDocsIntegrationTest.java
+├── config/ApiDocsIntegrationTest.java
+└── indent/                              IndentPersistenceIntegrationTest, service unit tests
 ```
 
-## Adding a feature (e.g. `indent`)
-```
-indent/
-├── IndentController.java     @RestController, package-private
-├── IndentService.java        business logic, @Transactional
-├── IndentRepository.java     Spring Data
-├── Indent.java, IndentItem.java  entities
-└── dto/                      request and response records
-```
-Follow the [coupling rules](coupling-rules.md), which are enforced by the [architecture tests](architecture-tests.md). Add the new package to `FEATURE_PACKAGES` there.
+Follow the [coupling rules](coupling-rules.md), which are enforced by the [architecture tests](architecture-tests.md).
