@@ -35,4 +35,6 @@ Base package: `backend/src/main/java/com/indentia/backend/`
 | Plan P2: `GET /api/me` | `indent.MeController`, `MeService` | `GET /api/me` | `ItemMetaMeIntegrationTest.me…` |
 | Plan P2: version token | `Indent#markUpdated`, `VersionToken`, `IndentLock` | – | `DomainPureTest`, `IndentEditIntegrationTest` |
 | Plan P3: indent API | `indent.web.IndentController`, `ItemController`, `MetaController` | `/api/indents/**`, `/api/items`, `/api/stock`, `/api/meta` | `indent.web.IndentApiIntegrationTest`, `RoleGatingIntegrationTest`, `config.ApiDocsIntegrationTest` |
+| Plan P4: BFF session and login | `frontend/lib/server/*`, `frontend/app/api/session/*`, `frontend/proxy.ts`, `frontend/app/login` | `/login`, `/api/session/*` | Phase 4 walkthrough ([verification](../product-implementation/phase-4-verification.md)) |
+| Plan P4: API client and ProblemDetail | `frontend/lib/client/api.ts`, `frontend/app/api/[...path]` | `/api/*` proxy | `tests/unit/client/api.test.ts` |
 | FR export / BR-16 export scope | `indent.export.ExportService`, `IndentWorkbookWriter`, `ExportFile` | `POST /api/indents/export` | `indent.web.IndentExportIntegrationTest` |

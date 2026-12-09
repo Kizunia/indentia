@@ -42,4 +42,5 @@ cd backend
   - `IndentExportIntegrationTest`: the `.xlsx` read back with POI, scope, formula guard, a 5,000-line export
   - `RoleGatingIntegrationTest`: role gating on real endpoints
 - `config.ApiDocsIntegrationTest`: OpenAPI spec and Swagger UI are public; bearer scheme is declared; the new endpoints are listed
+- `frontend/tests/unit/*` (Phase 4, Vitest, no network or database): shared helpers and schemas, `draft.ts` logic, `lib/client/api.ts` error parsing
 - `architecture.ArchitectureTest`: 10 ArchUnit rules (only with `-Pquality`)

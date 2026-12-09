@@ -36,12 +36,22 @@ cd backend
 ```
 Alternatively, set `SPRING_PROFILES_ACTIVE=dev,local` or `SPRING_DOCKER_COMPOSE_ENABLED=false` in your local `.env`.
 
-## 3. Explore the API
+## 3. Run the frontend
+With the backend running:
+```bash
+cd frontend
+cp .env.example .env.local
+npm ci
+npm run dev        # http://localhost:3000
+```
+In dev, `INDENTIA_DEV_AUTO_LOGIN=true` signs you in as Dev Admin; use **Signed in as (dev)** in the side navigation to switch user, or **Sign out** and use `/login` with the demo accounts below. Details: [frontend README](../../frontend/README.md).
+
+## 4. Explore the API
 Swagger UI is at http://localhost:8080/swagger-ui.html. See [OpenAPI](../technical/api/openapi.md) for how to authorize.
 
 If port 8080 is busy, set `SERVER_PORT=8090` in `.env`.
 
-## 4. Demo accounts
+## 5. Demo accounts
 | Email | Password | Role | Dept |
 |---|---|---|---|
 | amit.patil@ex.com | Emp1@1234 | DEPARTMENT_EMPLOYEE | Production |

@@ -7,7 +7,7 @@ What was actually built, per [plan](../plan/README.md) phase, how it was verifie
 | 1 Foundation | Implemented and verified | [phase-1-foundation.md](phase-1-foundation.md) |
 | 2 Domain services | Implemented and verified | [phase-2-domain-services.md](phase-2-domain-services.md) |
 | 3 REST API | Implemented and verified | [phase-3-rest-api.md](phase-3-rest-api.md) |
-| 4 Frontend | Not started | [plan](../plan/phases/phase-4-frontend.md) |
+| 4 Frontend | Implemented and verified | [phase-4-frontend.md](phase-4-frontend.md) |
 | 5 Verification | Not started | [plan](../plan/phases/phase-5-verification.md) |
 
 Rule: update the phase files in the same change as the code (see [contributing](../guides/contributing.md)).

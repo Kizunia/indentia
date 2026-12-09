@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+:root {
+  /* Core palette — industrial/ops console, not a SaaS-card look */
+  --ink: #101a2c;          /* primary text, near-navy-black */
+  --ink-soft: #4b5768;     /* secondary text */
+  --surface: #f2f4f7;      /* app background */
+  --panel: #ffffff;        /* card/panel background */
+  --border: #dde1e8;       /* hairline borders */
+  --border-strong: #c4cad4;
+
+  --navy: #1f3864;         /* primary brand / primary buttons */
+  --navy-dark: #142544;
+  --accent: #2e5395;       /* links, active nav, focus rings */
+  --accent-soft: #e7edf8;
+
+  --amber: #92600c;
+  --amber-soft: #fbf0dc;
+  --green: #1c6b45;
+  --green-soft: #e4f3ea;
+  --red: #a3212e;
+  --red-soft: #fbe9e9;
+  --blue: #22578f;
+  --blue-soft: #e5eff9;
+  --grey: #565f6b;
+  --grey-soft: #eceef1;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.01em;
+}
+
+/* Focus visibility for keyboard users */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Reusable primitives (kept out of Tailwind to avoid
+   templated card/shadow defaults; flat hairline-bordered surfaces) ---------- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+  white-space: nowrap;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--navy-dark);
+}
+
+.btn-secondary {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--grey-soft);
+}
+
+.btn-edit {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.btn-edit:hover:not(:disabled) {
+  background: #d8e3f5;
+}
+
+.btn-expand {
+  padding: 4px 10px;
+  font-size: 12px;
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+.btn-expand:hover:not(:disabled),
+.btn-expand[aria-expanded="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-danger {
+  background: var(--panel);
+  color: var(--red);
+  border-color: var(--red);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--red-soft);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--grey-soft);
+  color: var(--ink);
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.field-required::after {
+  content: " *";
+  color: var(--red);
+}
+
+.input {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 13.5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+.input:disabled {
+  background: var(--grey-soft);
+  color: var(--ink-soft);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-draft { background: var(--grey-soft); color: var(--grey); }
+.badge-submitted { background: var(--blue-soft); color: var(--blue); }
+.badge-pending { background: var(--amber-soft); color: var(--amber); }
+.badge-approved { background: var(--green-soft); color: var(--green); }
+.badge-rejected { background: var(--red-soft); color: var(--red); }
+.badge-cancelled { background: var(--grey-soft); color: var(--ink-soft); }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  vertical-align: middle;
+}
+.data-table th:last-child,
+.data-table td:last-child {
+  border-right: none;
+}
+.data-table tbody tr {
+  transition: background-color 100ms ease;
+}
+.data-table tbody tr:hover {
+  background: var(--accent-soft);
+}
+.data-table tbody tr.expanded-row:hover {
+  background: transparent;
+}
+.data-table td.expanded-cell {
+  padding: 12px 16px;
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  border-bottom: 2px solid var(--border-strong);
+}
+.expanded-box {
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.expanded-box .data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.data-table caption {
+  text-align: left;
+}
+
+/* Tables scroll inside their container on narrow screens (NFR-02). */
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* Skip link: first focusable element, visible only on focus (NFR-03). */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 3px;
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+dialog.modal {
+  /* Tailwind's base reset sets margin: 0, which removes the auto margin that
+     centres a modal <dialog>; without this it sits in the top-left corner. */
+  margin: auto;
+  overflow: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 0;
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  color: var(--ink);
+  background: var(--panel);
+}
+dialog.modal::backdrop {
+  background: rgba(16, 26, 44, 0.45);
+}
+
+.callout {
+  border: 1px solid #ead39c;
+  border-left: 4px solid var(--amber);
+  background: var(--amber-soft);
+  color: #6b4a08;
+  padding: 10px 14px;
+  font-size: 13px;
+  border-radius: 4px;
+}
+
+/* Print (FR-20, DEC-026): hide controls, show the print header block, repeat
+   table headers on every page, never split a row across pages. */
+.print-only {
+  display: none;
+}
+@page {
+  size: landscape;
+  margin: 10mm;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  html, body { height: auto; background: #fff !important; color: #000; }
+  .print-area { box-shadow: none !important; border: none !important; }
+  .panel { border: none; }
+  .table-scroll { overflow: visible; }
+  .data-table { font-size: 11px; }
+  .data-table thead { display: table-header-group; }
+  .data-table tr { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}

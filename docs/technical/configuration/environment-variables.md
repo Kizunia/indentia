@@ -17,5 +17,10 @@ Defined in the repo-root `.env` (git-ignored). Copy [`.env.example`](../../../.e
 | `APP_TIMEZONE` | backend | no | `Asia/Kolkata` | Business time zone of the indent date and time. **PROVISIONAL** (DEC-021). An unknown id stops startup. |
 | `ALLOW_DUPLICATE_ITEMS` | backend | no | `false` | Allow the same item twice in one indent. **PROVISIONAL** (DEC-009). |
 | `INDENT_NUMBER_PREFIX` | backend | no | `IND-` | Prefix of `IND-YYYYMMDD-####`. **PROVISIONAL** (DEC-010). |
+| `BACKEND_URL` | frontend | no | `http://localhost:8080` | Spring base URL, called by the Next server only |
+| `INDENTIA_DEV_AUTO_LOGIN` | frontend | no | `false` | Dev only: with no cookie, sign in as `dev-admin` through the dev session. **Must be false in production.** |
+| `SESSION_COOKIE_SECURE` | frontend | no | `false` | Mark the session cookie `Secure`. **True in production** (HTTPS). |
+
+Frontend variables live in `frontend/.env.local` (see `frontend/.env.example`).
 
 Two more settings have fixed defaults and no variable: `app.indent.item-search-limit` (20) and `app.indent.export-batch-size` (500). See [application-config](application-config.md).
