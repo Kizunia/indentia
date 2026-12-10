@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { errorFromResponse } from "@/lib/server/backend";
 import { getConfig } from "@/lib/server/config";
+import { devSwitcherEnabled } from "@/lib/dev-auto-login";
 import { readToken, writeToken } from "@/lib/server/session";
 
 // Dev switcher (R6): lists the sample users and signs in as one without a password. The backend only has this
@@ -8,7 +9,10 @@ import { readToken, writeToken } from "@/lib/server/session";
 const url = () => `${getConfig().backendUrl}/api/dev/session`;
 const unreachable = () => NextResponse.json({ code: "INTERNAL", detail: "Something went wrong. Please try again." }, { status: 502 });
 
+const hidden = () => NextResponse.json({ code: "NOT_FOUND", detail: "Not found." }, { status: 404 });
+
 export async function GET() {
+  if (!devSwitcherEnabled(process.env)) return hidden();
   const token = await readToken();
   let res: Response;
   try {
@@ -24,6 +28,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!devSwitcherEnabled(process.env)) return hidden();
   let body: unknown;
   try {
     body = await request.json();

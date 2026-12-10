@@ -12,6 +12,7 @@ npm run dev          # http://localhost:3000
 | Variable | Default | Meaning |
 |---|---|---|
 | `BACKEND_URL` | `http://localhost:8080` | Spring base URL (server side only) |
+| `INDENTIA_DEV_SWITCHER` | `false` | Dev only: show the "Signed in as (dev)" role switcher. Hidden by default, ignored in production |
 | `INDENTIA_DEV_AUTO_LOGIN` | `false` | Dev only: sign in as `dev-admin` when there is no cookie. Must be false in production |
 | `SESSION_COOKIE_SECURE` | `false` | Secure session cookie. True in production |
 

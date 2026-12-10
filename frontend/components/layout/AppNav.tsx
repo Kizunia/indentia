@@ -1,3 +1,4 @@
+import { devSwitcherEnabled } from "@/lib/dev-auto-login";
 import { can, getSession } from "@/lib/server/current-user";
 import DevUserSwitcher from "./DevUserSwitcher";
 import SideNav, { type NavLink } from "./SideNav";
@@ -21,7 +22,7 @@ export default async function AppNav() {
     : "Not signed in";
   return (
     <SideNav links={links} userLabel={userLabel} signedIn={Boolean(session)}>
-      <DevUserSwitcher />
+      {devSwitcherEnabled(process.env) && <DevUserSwitcher />}
     </SideNav>
   );
 }
