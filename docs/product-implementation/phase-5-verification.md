@@ -11,10 +11,12 @@
 | Backend jar (`./mvnw -o package`), frontend standalone `node server.js` (`/login` 200, CSS 200) | pass |
 | `docker compose --profile app build` | **not verifiable here**: sandbox TLS proxy breaks Maven and npm inside the build |
 
+## End-to-end
+28 Playwright tests (desktop and 375 px) plus axe pass against the live stack: [E2E](../technical/testing/e2e.md). Screenshots feed the [user manual](../guides/user-manual/README.md).
+
 ## Parity pass
 All checklist items, six roles, 1280 px and 375 px, print emulation: [audit](../audits/2026-12-09-prototype-parity.md). One defect found and fixed (PA-1), no open fail.
 
 ## Not done
-- Playwright E2E and axe: waiting for the product owner's decision (plan: ask first).
 - Visual side-by-side with the running prototype (MySQL image pull limited); text compared statically.
 - CI not run on GitHub yet.

@@ -32,10 +32,12 @@ How: Playwright scripts against `spring-boot` jar + `next dev` (dev auto sign-in
 | PA-1 | At 375 px the whole page scrolled sideways (document 992 px wide): `sr-only` spans in table cells escaped the scrolling table wrapper. Fix: `position: relative` on `.table-scroll` (`globals.css`). Re-measured: 375 px. | 🔧 Fixed |
 | PA-2 | Detail "Indent Details"/"Created At" looked missing in `innerText` checks: the labels are upper-cased by CSS. `textContent` confirms all facts are present. | ✅ Script artefact, no change |
 
+| PA-3 | axe: scrollable tables were not keyboard reachable (WCAG 2.1.1). Fix: `tabIndex=0`, `role=region` and a label on the scroll frames. | 🔧 Fixed |
+
 ## Side-by-side with the prototype
 The prototype could not be run next to Indentia in this environment (its MySQL on port 3307 needs a Docker Hub image pull, which the sandbox rate-limits). Instead the user-visible text was compared **statically**: every string literal in the prototype `client/components` and `client/app` against Indentia's `frontend/components` and `frontend/app`. The sets are identical except the accepted differences: the login screen ("Use your work email and password.", "Email or password is incorrect.", "Signing in…") and "Sign out", which the prototype has no equivalent for (R7, `reference/schema-mapping.md`), and import paths. **Follow-up for the product owner:** a visual side-by-side with the live prototype before sign-off.
 
 ## Not done
-- **Playwright E2E suite (`frontend/e2e/`) and axe check:** not implemented. The plan says to ask the product owner first; the prototype deferred it. Awaiting a decision.
+- ~~Playwright E2E suite and axe check~~ **Done on request** (2026-12-10): 28 tests, see [E2E](../technical/testing/e2e.md). axe found one issue (PA-3 below), fixed.
 - **Docker image builds:** the Dockerfiles are written, but `docker compose --profile app build` fails here with `PKIX path building failed` / npm certificate errors, because the sandbox proxy re-signs TLS. The same steps were run on the host: `./mvnw -o package` (85 MB jar) and `next build` with `output: "standalone"` (`node server.js` serves `/login`). Re-run the build on a normal network.
 - **GitHub Actions workflow:** written and YAML-validated, not yet run on GitHub.

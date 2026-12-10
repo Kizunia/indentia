@@ -20,6 +20,7 @@ Local demo of all three: [Docker Compose, profile `app`](docker-compose.md).
 ## CI
 `.github/workflows/ci.yml` runs on pushes to `main` and `complete-product-implementation` and on pull requests:
 - **backend:** Java 25, `./mvnw -B -Pquality verify` (tests with Testcontainers, ArchUnit, Spotless check; the quality gate is warn-only).
+- **e2e:** builds the images, starts `docker compose --profile app`, runs the [Playwright suite](../testing/e2e.md) and uploads screenshots.
 - **frontend:** Node 22, `npm ci`, lint, typecheck, test, build, `npm audit --omit=dev --audit-level=high`.
 
 No deploy step: the product owner decides where and how to deploy.
