@@ -9,4 +9,4 @@ Indentia is the Organize Indent System. Departments use it to raise **Indents** 
 | Frontend (Next.js 16) | [`frontend/`](frontend/) | Done (plan phase 4): the prototype UI on the Spring API (login, BFF cookie, dev switcher). Dockerfile included |
 | Delivery (plan phase 5) | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), `docker compose --profile app` | Parity audit with no open fail, security pass, Next.js 16.5.1, CI written. Open: Playwright E2E (needs product owner approval), live side-by-side with the prototype |
 
-**Start here:** [Getting started](docs/guides/getting-started.md) · [Documentation](docs/README.md)
+**Start here:** [User manual](docs/guides/user-manual/README.md) · [Getting started](docs/guides/getting-started.md) · [Documentation](docs/README.md)
