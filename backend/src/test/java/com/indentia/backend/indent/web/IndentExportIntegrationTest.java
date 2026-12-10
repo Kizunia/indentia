@@ -104,16 +104,7 @@ class IndentExportIntegrationTest extends ApiIntegrationTest {
     }
 
     private MvcResult export(String token, String json) throws Exception {
-        // MockMvc shares one non-thread-safe response between the request thread and the
-        // streaming thread, so very rarely a header write collides (ConcurrentModificationException).
-        // A real servlet container does not have this problem. Export only reads, so retrying is safe.
-        for (int attempt = 1; ; attempt++) {
-            try {
-                return exportOnce(token, json);
-            } catch (java.util.ConcurrentModificationException e) {
-                if (attempt == 3) throw e;
-            }
-        }
+        return exportOnce(token, json);
     }
 
     private MvcResult exportOnce(String token, String json) throws Exception {
