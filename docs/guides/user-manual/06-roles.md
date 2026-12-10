@@ -23,7 +23,5 @@ Your role decides what you see and can do. The rules are enforced by the server,
 
 The permission matrix is a provisional default that the company can change ([decisions](../../product/decisions/open-decisions.md)).
 
-## Demonstration systems
-On a demo system, **Signed in as (dev)** lets you act as any role without a password.
-
-![Dev switcher](screenshots/42-dev-switcher.png)
+## Trying other roles
+Sign out and sign in with another account. Administrators can switch roles quickly on a development system, see the [getting started guide](../getting-started.md).

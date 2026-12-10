@@ -9,7 +9,7 @@ How: Playwright scripts against `spring-boot` jar + `next dev` (dev auto sign-in
 | Area | Evidence | 1280 | 375 |
 |---|---|---|---|
 | `/` → `/indents`, titles, skip link, brand, no console errors | scripted | ✅ | ✅ |
-| Dev switcher lists the 6 users, switching reloads data | scripted, each user | ✅ | ✅ |
+| Dev switcher lists the 6 users, switching reloads data | scripted, each user (when the switcher was on by default; since 2026-12-10 it is opt-in, see [ADR 0019](../technical/adr/0019-dev-switcher-hidden-by-default.md)) | ✅ | ✅ |
 | Scope and permissions per role (rows, "New Indent", export checkbox, Delete buttons) | Employee 1: 8 rows, 2 Delete · Employee 2: 3 rows, 0 · Head: 9 rows, 1 · Purchase and Store: 21 total, no New Indent, no Delete · Admin: 21, 5 Delete | ✅ | ✅ |
 | `/indents/new` for Purchase/Store → `/forbidden` text ("You do not have permission to do this", "Ask an administrator…", "Back to indents") | scripted | ✅ | ✅ |
 | Unknown indent → "Indent not found" | scripted | ✅ | ✅ |

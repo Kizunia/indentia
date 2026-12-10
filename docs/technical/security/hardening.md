@@ -6,6 +6,7 @@ What was checked before delivery and where it is enforced.
 |---|---|---|
 | Session cookie `indentia_session`: httpOnly, SameSite=Lax, `Secure` when `SESSION_COOKIE_SECURE=true`, Max-Age = token expiry | ✅ Browser check: not readable by JS, no token in `document.cookie`, storage or HTML | `frontend/lib/server/session.ts` |
 | Dev session impossible in prod (backend) | ✅ `/api/dev/session` is 404 | `DevSessionAbsentInProdIntegrationTest` |
+| Dev role switcher hidden by default, never in prod | ✅ needs `INDENTIA_DEV_SWITCHER=true` and a non-production build; the frontend route answers 404 otherwise | `lib/dev-auto-login.ts`, `AppNav.tsx`, `app/api/dev/session`, unit tests |
 | Dev auto sign-in impossible in prod (frontend) | ✅ the production server refuses to start with `INDENTIA_DEV_AUTO_LOGIN=true`; `proxy.ts` also checks `NODE_ENV` | `instrumentation.ts`, `lib/dev-auto-login.ts`, `tests/unit/server/dev-auto-login.test.ts` |
 | No stack traces or exception text in prod responses | ✅ `server.error.include-stacktrace: never`, `include-message: never`; all errors are ProblemDetail with a closed code set | `application-prod.yml`, [ADR 0014](../adr/0014-closed-error-catalogue.md) |
 | Browser never sees the token or Spring | ✅ BFF: cookie in, `Authorization: Bearer` out; proxy allow-list (`indents`, `items`, `stock`, `meta`, `me`) | [frontend structure](../architecture/frontend-structure.md) |

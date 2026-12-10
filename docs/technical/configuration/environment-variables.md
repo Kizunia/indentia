@@ -18,6 +18,7 @@ Defined in the repo-root `.env` (git-ignored). Copy [`.env.example`](../../../.e
 | `ALLOW_DUPLICATE_ITEMS` | backend | no | `false` | Allow the same item twice in one indent. **PROVISIONAL** (DEC-009). |
 | `INDENT_NUMBER_PREFIX` | backend | no | `IND-` | Prefix of `IND-YYYYMMDD-####`. **PROVISIONAL** (DEC-010). |
 | `BACKEND_URL` | frontend | no | `http://localhost:8080` | Spring base URL, called by the Next server only |
+| `INDENTIA_DEV_SWITCHER` | frontend | no | `false` | Dev only: show the "Signed in as (dev)" role switcher and serve `/api/dev/session`. Hidden by default, even in development; ignored in production. |
 | `INDENTIA_DEV_AUTO_LOGIN` | frontend | no | `false` | Dev only: with no cookie, sign in as `dev-admin` through the dev session. **Must be false in production**: a production build refuses to start with it `true` (`instrumentation.ts`). |
 | `SESSION_COOKIE_SECURE` | frontend | no | `false` | Mark the session cookie `Secure`. **True in production** (HTTPS). |
 

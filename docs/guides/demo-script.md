@@ -4,7 +4,7 @@ About 10 minutes. Adapted from the prototype's `docs/presentation/06-demo-and-qa
 
 ## Before you demo
 1. `docker compose up -d`, then `cd backend && ./mvnw spring-boot:run`, then `cd frontend && npm run dev` (see [getting started](getting-started.md)). Or `docker compose --profile app up --build` and sign in at `/login`.
-2. Open http://localhost:3000. Check **Signed in as (dev)** appears at the bottom of the side navigation (dev mode only).
+2. Open http://localhost:3000 and sign in with a [demo account](getting-started.md#5-demo-accounts). To switch roles without signing out, start the frontend with `INDENTIA_DEV_SWITCHER=true` (dev only, hidden by default): **Signed in as (dev)** then appears at the bottom of the side navigation.
 3. Sample data: 21 indents across the demo users, Drafts and Submitted.
 
 ## Script A: the indent journey
@@ -23,13 +23,13 @@ About 10 minutes. Adapted from the prototype's `docs/presentation/06-demo-and-qa
 ## Script B: roles and the server's rules
 | Step | Do | Say |
 |---|---|---|
-| 1 | Switch to **Dev Purchase Employee** | "Purchase sees everything but cannot create or change." There is no New Indent, no Delete. |
+| 1 | Sign in as the Purchase account (or switch to **Dev Purchase Employee**) | "Purchase sees everything but cannot create or change." There is no New Indent, no Delete. |
 | 2 | Open `/indents/new` | "Refused with a clear page, not an error." |
 | 3 | Switch to **Dev Employee (Dept 2)**; open an indent of another user (by link) | "Not found: you cannot even tell it exists." |
 | 4 | Switch to **Dev Admin** | "Admin may do everything." |
 | 5 | Open `/swagger-ui.html` on the backend | "Every rule is enforced here, not only in the screens." |
 
-Say that the dev switcher does not exist in production: the backend returns 404 for it, and the frontend refuses to start with auto sign-in on.
+Say that the dev switcher is off by default and does not exist in production: the backend returns 404 for it, and the frontend refuses to start with auto sign-in on.
 
 ## Likely questions
 - **Why "Expected" on the number?** The final number is assigned on save, so numbers have no gaps and two users never get the same one.

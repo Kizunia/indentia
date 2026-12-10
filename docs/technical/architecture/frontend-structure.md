@@ -12,7 +12,7 @@ frontend/
 │   ├── indents/              list, new, [indentNumber] (Server Components)
 │   └── api/
 │       ├── session/login|logout   set / clear the httpOnly cookie
-│       ├── dev/session            dev switcher (Spring answers 404 outside dev/test)
+│       ├── dev/session            dev switcher (404 unless `INDENTIA_DEV_SWITCHER=true`; Spring also answers 404 outside dev/test)
 │       └── [...path]              proxy to Spring (indents, items, stock, meta, me)
 ├── components/               prototype components, adapted (units are strings, version is a string)
 ├── lib/

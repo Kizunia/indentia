@@ -44,7 +44,7 @@ cp .env.example .env.local
 npm ci
 npm run dev        # http://localhost:3000
 ```
-In dev, `INDENTIA_DEV_AUTO_LOGIN=true` signs you in as Dev Admin; use **Signed in as (dev)** in the side navigation to switch user, or **Sign out** and use `/login` with the demo accounts below. Details: [frontend README](../../frontend/README.md).
+Sign in at `/login` with a demo account (section 5). Two dev-only helpers are **off by default**: `INDENTIA_DEV_SWITCHER=true` shows the **Signed in as (dev)** role switcher, and `INDENTIA_DEV_AUTO_LOGIN=true` signs you in automatically as Dev Admin. Both need the backend `dev` profile and are ignored in production. Details: [frontend README](../../frontend/README.md).
 
 ### Or run everything in containers
 ```bash

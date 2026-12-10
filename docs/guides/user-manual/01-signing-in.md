@@ -14,7 +14,6 @@ If your session runs out, you are sent back to the sign-in page with "Please sig
 ## The screen
 - **Left side (top bar on a phone):** the name "Organize Indent", **All Indents**, and **New Indent** (only if your role may create indents).
 - **Bottom left:** your name and role, and **Sign out**. Always sign out on a shared computer.
-- A line "Signed in as (dev)" appears only on demonstration systems. Real systems do not show it.
 
 ## On a phone
 The same pages work at phone width. Menus move to a bar at the top, forms stack in one column, and tables scroll sideways inside their own frame.
