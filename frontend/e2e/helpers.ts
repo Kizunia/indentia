@@ -13,7 +13,7 @@ export const USERS = {
 export type UserKey = keyof typeof USERS;
 
 // Screenshots for the user manual. Set E2E_SCREENSHOTS=1 to (re)write them.
-const SHOT_DIR = process.env.E2E_SHOT_DIR ?? path.resolve(__dirname, "../../docs/user-manual/screenshots");
+const SHOT_DIR = process.env.E2E_SHOT_DIR ?? path.resolve(__dirname, "../../docs/guides/user-manual/screenshots");
 export async function shot(page: Page, info: TestInfo, name: string, opts: { full?: boolean } = {}) {
   if (!process.env.E2E_SCREENSHOTS) return;
   mkdirSync(SHOT_DIR, { recursive: true });
