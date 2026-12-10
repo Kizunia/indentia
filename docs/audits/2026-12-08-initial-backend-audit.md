@@ -31,4 +31,4 @@ Scope: the Spring Boot scaffold (commits `d6e932f`, `efecbfa`), `compose.yaml`, 
 - [x] Backend Dockerfile and compose `app` profile, done 2026-12-09 (image build not verifiable in the sandbox, see the [parity audit](2026-12-09-prototype-parity.md))
 - [x] API documentation (Swagger UI), done 2026-12-08
 - [x] Architecture rules as tests (ArchUnit) and formatting (Spotless), done 2026-12-08
-- [x] `-Pquality verify` in CI (`.github/workflows/ci.yml`), added 2026-12-09, first run pending
+- [x] `-Pquality verify` in CI (`.github/workflows/ci.yml`), added 2026-12-09, green on 2026-12-10

@@ -39,5 +39,5 @@ The prototype could not be run next to Indentia in this environment (its MySQL o
 
 ## Not done
 - ~~Playwright E2E suite and axe check~~ **Done on request** (2026-12-10): 28 tests, see [E2E](../technical/testing/e2e.md). axe found one issue (PA-3 below), fixed.
-- **Docker image builds:** the Dockerfiles are written, but `docker compose --profile app build` fails here with `PKIX path building failed` / npm certificate errors, because the sandbox proxy re-signs TLS. The same steps were run on the host: `./mvnw -o package` (85 MB jar) and `next build` with `output: "standalone"` (`node server.js` serves `/login`). Re-run the build on a normal network.
-- **GitHub Actions workflow:** written and YAML-validated, not yet run on GitHub.
+- ~~Docker image builds~~ **Verified in GitHub Actions on 2026-12-10** (CI run on `db6c022`: backend, frontend and `e2e` jobs green; the `e2e` job builds both images and runs the suite against them). They still cannot be built inside this sandbox: the Dockerfiles are written, but `docker compose --profile app build` fails here with `PKIX path building failed` / npm certificate errors, because the sandbox proxy re-signs TLS. The same steps were run on the host: `./mvnw -o package` (85 MB jar) and `next build` with `output: "standalone"` (`node server.js` serves `/login`). Re-run the build on a normal network.
+- ~~GitHub Actions workflow not yet run~~ **Ran green** (see above). The first run, on the Phase 5 commit, failed on a flaky MockMvc header race in `IndentExportIntegrationTest`; fixed in the test helper (`db6c022`).

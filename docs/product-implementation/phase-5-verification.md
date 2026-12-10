@@ -9,7 +9,7 @@
 | `INDENTIA_DEV_AUTO_LOGIN=true next start` (production build) | refuses to start |
 | `docker compose --profile app config -q` | valid |
 | Backend jar (`./mvnw -o package`), frontend standalone `node server.js` (`/login` 200, CSS 200) | pass |
-| `docker compose --profile app build` | **not verifiable here**: sandbox TLS proxy breaks Maven and npm inside the build |
+| `docker compose --profile app up --build` | Not buildable in the sandbox (TLS proxy), **green in GitHub Actions** (`e2e` job, run on `db6c022`) |
 
 ## End-to-end
 28 Playwright tests (desktop and 375 px) plus axe pass against the live stack: [E2E](../technical/testing/e2e.md). Screenshots feed the [user manual](../guides/user-manual/README.md).
@@ -19,4 +19,4 @@ All checklist items, six roles, 1280 px and 375 px, print emulation: [audit](../
 
 ## Not done
 - Visual side-by-side with the running prototype (MySQL image pull limited); text compared statically.
-- CI not run on GitHub yet.
+
