@@ -145,7 +145,7 @@ export default function IndentListTable({
         </div>
       )}
 
-      <div className="table-scroll">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Indents table (scrollable)">
         <table className="data-table" aria-describedby={captionId}>
           <caption id={captionId} className="sr-only">
             Indents, newest first. Use the Indent Number link to open one.

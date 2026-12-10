@@ -5,7 +5,7 @@ import { displayQuantity } from "@/lib/shared/format";
 // unknown shows "Not available", never 0 (DEC-013).
 export default function ItemGrid({ lines, caption }: { lines: Line[]; caption: string }) {
   return (
-    <div className="table-scroll">
+    <div className="table-scroll" tabIndex={0} role="region" aria-label="Items table (scrollable)">
       <table className="data-table">
         <caption className="sr-only">{caption}</caption>
         <thead>

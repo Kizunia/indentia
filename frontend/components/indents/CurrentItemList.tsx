@@ -69,7 +69,7 @@ export default function CurrentItemList({
 
   return (
     <div className="panel">
-      <div className="table-scroll">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Items table (scrollable)">
         <table className="data-table">
           <caption className="sr-only">Items in this indent</caption>
           <thead>
