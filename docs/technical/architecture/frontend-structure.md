@@ -25,6 +25,7 @@ frontend/
 
 ## Rules
 - **Cookie:** `indentia_session`, httpOnly, SameSite=Lax, `Secure` in production, Max-Age from the token expiry. Only route handlers and `proxy.ts` set it (a page cannot). The browser's cookies are never forwarded to Spring.
+- **Page size:** `indentia_page_size` remembers "Rows per page" (10, 20, 50) in this browser for a year. The Server Action `app/indents/actions.ts` sets it and the list page reads it ([ADR 0020](../adr/0020-selectable-page-size.md)).
 - **Pages** call `backendFetch` (Bearer from the cookie, `no-store`, `connection()`), so nothing about a user is cached. `guarded()` maps 401 → `/login?expired=1`, 403 → `/forbidden`, 404 → `notFound()`; anything else reaches `error.tsx`.
 - **Proxy `/api/[...path]`:** only `indents`, `items`, `stock`, `meta`, `me`. It forwards method, query and body, streams the response and copies only `Content-Type`, `Content-Disposition`, `Content-Length`, `X-Request-Id`. The `.xlsx` export passes through unchanged.
 - **Session:** `getSession()` (React `cache`) calls `GET /api/me`; `can(session, "indent.edit")` checks the returned `actions`. The server still checks every request.

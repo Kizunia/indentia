@@ -66,7 +66,7 @@ class IndentController {
     @Operation(
             summary = "List indents",
             description =
-                    "Filtered, searched, paged (10 per page), newest first. An exact number match is listed first on page 1.")
+                    "Filtered, searched and paged (size 10, 20 or 50), newest first. An exact number match is listed first on page 1.")
     @GetMapping
     IndentPageResponse list(
             @Parameter(hidden = true) CurrentUser user, @ParameterObject @ModelAttribute IndentListQuery query) {

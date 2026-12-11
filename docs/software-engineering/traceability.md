@@ -29,7 +29,7 @@ Base package: `backend/src/main/java/com/indentia/backend/`
 | BR-09 Duplicates blocked | `IndentCommandService#assertNoDuplicates` | – | `IndentCreateIntegrationTest.theSameItemTwice…`, `IndentDuplicatesAllowedIntegrationTest` |
 | BR-11 / BR-12 Draft edits only | `IndentCommandService#updateLine`, `IndentLock` | – | `IndentEditIntegrationTest` |
 | BR-13 Exact-first search | `IndentQueryService#list`, `IndentFilterSpecs` | – | `IndentListIntegrationTest` |
-| FR-11/12/13/15 List, search, filter, page | `IndentQueryService#list` | – | `IndentListIntegrationTest` |
+| FR-11/12/13/15 List, search, filter, page | `IndentQueryService#list`, `PageSizeSelect` (rows per page) | – | `IndentListIntegrationTest`, `page-size.test.ts`, `e2e/list.spec.ts` |
 | FR-23 Item search | `ItemService#search`, `ItemSpecs` | – | `ItemMetaMeIntegrationTest` |
 | FR-07 Current stock | `ItemService#stock`, `StockService` | – | `ItemMetaMeIntegrationTest`, `StockServiceTest` |
 | Plan P2: `GET /api/me` | `indent.MeController`, `MeService` | `GET /api/me` | `ItemMetaMeIntegrationTest.me…` |

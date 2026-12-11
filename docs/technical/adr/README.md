@@ -23,6 +23,7 @@ An ADR records one significant decision. ADRs are **immutable** once accepted. T
 | [0017](0017-export-temp-file-then-stream.md) | Export: write a temp file first, then stream it | Accepted |
 | [0018](0018-container-images-and-profile-app.md) | Container images and the `app` compose profile | Accepted |
 | [0019](0019-dev-switcher-hidden-by-default.md) | The dev role switcher is hidden by default | Accepted |
+| [0020](0020-selectable-page-size.md) | Users choose the page size of the indent list | Accepted |
 
 ## Template
 ```markdown

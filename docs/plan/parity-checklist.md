@@ -21,7 +21,7 @@ Copy this list into the parity audit. "Same as prototype" means the same text, o
 - [ ] Selection: the header checkbox selects the page; the banner "All N indents on this page are selected. Select all T matching"; then "All T matching indents are selected. Clear selection"; the button "Export selected (n)" / "Export all matching filters (T)" / "Exporting…", disabled at 0.
 - [ ] Delete from the list: confirm "Delete indent" / "Are you sure you want to delete this Indent (<number>)?" / "Delete"; refreshes; errors in the dialog.
 - [ ] Empty state "No indents match your filters." + "Try different filters, or clear them to see every indent." + "New Indent" when allowed.
-- [ ] Pagination: "Showing a–b of N" / "No records", boxed Prev/Next (disabled look at the ends), a 5-page window with ellipses, `aria-current` page; 10 per page.
+- [ ] Pagination: "Showing a–b of N" / "No records", boxed Prev/Next (disabled look at the ends), a 5-page window with ellipses, `aria-current` page; 10 per page by default, "Rows per page" 10 / 20 / 50 ([ADR 0020](../technical/adr/0020-selectable-page-size.md)).
 - [ ] Scope: Employee sees only their own; Head sees the department (header or any line); Purchase, Store and Admin see all.
 
 **New indent**

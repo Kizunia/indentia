@@ -286,6 +286,11 @@ class IndentApiIntegrationTest extends ApiIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.items[0].status.code").value("SUBMITTED"));
         problem(call(HttpMethod.GET, "/api/indents?page=0", emp1, null), 400, ErrorCode.VALIDATION_FAILED);
+        call(HttpMethod.GET, "/api/indents?size=20", emp1, null)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.pageSize").value(20));
+        problem(call(HttpMethod.GET, "/api/indents?size=25", emp1, null), 400, ErrorCode.VALIDATION_FAILED);
+        problem(call(HttpMethod.GET, "/api/indents?size=abc", emp1, null), 400, ErrorCode.VALIDATION_FAILED);
         problem(call(HttpMethod.GET, "/api/indents?status=BOGUS", emp1, null), 400, ErrorCode.VALIDATION_FAILED);
         problem(call(HttpMethod.GET, "/api/indents?date=notadate", emp1, null), 400, ErrorCode.VALIDATION_FAILED);
     }

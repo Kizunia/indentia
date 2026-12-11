@@ -20,7 +20,7 @@ Evidence per row: [traceability](traceability.md) and the [parity audit](../audi
 | FR-12 | Search by Indent Number (partial, case-insensitive) | High | ✅ |
 | FR-13 | Filter by Type, Department, Status, Created By, date range | High | ✅ |
 | FR-14 | Open details from a list row | High | ✅ |
-| FR-15 | 10 per page | Medium | ✅ |
+| FR-15 | 10 per page by default; the user can choose 20 or 50 | Medium | ✅ |
 | FR-16 | Edit item fields of a Draft | Medium | ✅ |
 | FR-17 | Delete an item from a Draft (not the last one) | Medium | ✅ |
 | FR-18 | Delete Indent | Medium | ✅ |

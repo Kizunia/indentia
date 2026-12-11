@@ -1,17 +1,19 @@
 import Link from "next/link";
 
-// FR-15: 10 per page, Prev / Next / page numbers. Plain links, so the URL
-// carries the page and the browser back button works (DEC-017).
+// FR-15: Prev / Next / page numbers. Plain links, so the URL carries the page
+// and the browser back button works (DEC-017). `children` sit beside the count.
 export default function Pagination({
   page,
   pageSize,
   total,
   hrefFor,
+  children,
 }: {
   page: number;
   pageSize: number;
   total: number;
   hrefFor: (page: number) => string;
+  children?: React.ReactNode;
 }) {
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
@@ -25,9 +27,12 @@ export default function Pagination({
   const item = "btn min-w-9 justify-center";
   return (
     <nav aria-label="Pagination" className="no-print flex flex-wrap items-center justify-between gap-2 px-1 py-3">
-      <p className="text-[12.5px] text-[var(--ink-soft)]" aria-live="polite">
-        {total === 0 ? "No records" : `Showing ${from}–${to} of ${total}`}
-      </p>
+      <div className="flex flex-wrap items-center gap-4">
+        <p className="text-[12.5px] text-[var(--ink-soft)]" aria-live="polite">
+          {total === 0 ? "No records" : `Showing ${from}–${to} of ${total}`}
+        </p>
+        {children}
+      </div>
       <ul className="flex flex-wrap items-center gap-1">
         <li>
           {page > 1 ? (

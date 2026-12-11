@@ -93,7 +93,7 @@ public class IndentQueryService {
                         (root, q, cb) -> cb.notEqual(root.get("id"), exact.get().getId()))
                 : matching;
 
-        int size = IndentListQuery.PAGE_SIZE;
+        int size = query.sizeOrDefault();
         long offset = (long) (page - 1) * size - (exact.isPresent() ? 1 : 0);
         int take = page == 1 && exact.isPresent() ? size - 1 : size;
         long total = indents.count(matching);
@@ -159,6 +159,9 @@ public class IndentQueryService {
         }
         if (query.dateTo() != null && query.dateTo().isAfter(today)) {
             errors.putIfAbsent("dateTo", future);
+        }
+        if (query.size() != null && !IndentListQuery.PAGE_SIZES.contains(query.size())) {
+            errors.put("size", "Page size must be 10, 20 or 50.");
         }
         if (!errors.isEmpty()) {
             throw new AppException(ErrorCode.VALIDATION_FAILED, errors);

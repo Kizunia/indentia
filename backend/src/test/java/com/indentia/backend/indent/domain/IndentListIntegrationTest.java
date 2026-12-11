@@ -32,7 +32,11 @@ class IndentListIntegrationTest extends DomainIntegrationTest {
             LocalDate from,
             LocalDate to,
             Integer page) {
-        return new IndentListQuery(search, type, dept, status, createdBy, date, from, to, page);
+        return new IndentListQuery(search, type, dept, status, createdBy, date, from, to, page, null);
+    }
+
+    private static IndentListQuery sized(String search, int page, int size) {
+        return new IndentListQuery(search, null, null, null, null, null, null, null, page, size);
     }
 
     private static IndentListQuery page(int page) {
@@ -295,6 +299,53 @@ class IndentListIntegrationTest extends DomainIntegrationTest {
         IndentPageResponse beyond = queries.list(admin(), page((int) pages + 1));
         assertThat(beyond.items()).isEmpty();
         assertThat(beyond.total()).isEqualTo(total);
+    }
+
+    @Test
+    void theChosenPageSizeIsUsed() {
+        for (int i = 1; i <= 25; i++) {
+            insertIndent("SIZE-" + i, LocalDate.of(2021, 3, i));
+        }
+
+        IndentPageResponse twenty = queries.list(admin(), sized("SIZE-", 1, 20));
+        assertThat(twenty.pageSize()).isEqualTo(20);
+        assertThat(twenty.items()).hasSize(20);
+        assertThat(twenty.total()).isEqualTo(25);
+        assertThat(queries.list(admin(), sized("SIZE-", 2, 20)).items()).hasSize(5);
+
+        IndentPageResponse fifty = queries.list(admin(), sized("SIZE-", 1, 50));
+        assertThat(fifty.pageSize()).isEqualTo(50);
+        assertThat(fifty.items()).hasSize(25);
+        jdbc.update("DELETE FROM indent_master WHERE indent_number LIKE 'SIZE-%'");
+    }
+
+    @Test
+    void anExactMatchIsStillFirstWithALargerPage() {
+        String term = "WIDE-0001";
+        insertIndent(term, LocalDate.of(2019, 1, 1));
+        for (int i = 1; i <= 21; i++) {
+            insertIndent(term + "-X" + i, LocalDate.of(2019, 2, i));
+        }
+
+        IndentPageResponse first = queries.list(admin(), sized(term, 1, 20));
+        IndentPageResponse second = queries.list(admin(), sized(term, 2, 20));
+
+        assertThat(first.items()).hasSize(20);
+        assertThat(first.items().getFirst().indentNumber()).isEqualTo(term);
+        assertThat(second.items()).hasSize(2);
+        assertThat(numbers(first)).doesNotContainAnyElementsOf(numbers(second));
+        jdbc.update("DELETE FROM indent_master WHERE indent_number LIKE 'WIDE-%'");
+    }
+
+    @Test
+    void aPageSizeOutsideTheChoicesIsRejected() {
+        for (int size : new int[] {0, 11, 100}) {
+            assertFieldError(
+                    () -> queries.list(admin(), sized(null, 1, size)),
+                    ErrorCode.VALIDATION_FAILED,
+                    "size",
+                    "Page size must be 10, 20 or 50.");
+        }
     }
 
     @Test
