@@ -12,7 +12,7 @@ Defined in the repo-root `.env` (git-ignored). Copy [`.env.example`](../../../.e
 | `SERVER_PORT` | backend | no | `8080` | |
 | `JWT_SECRET` | backend | **yes** | – | Base64, at least 32 bytes. `openssl rand -base64 48` |
 | `JWT_EXPIRY_MINUTES` | backend | no | `60` | |
-| `CORS_ALLOWED_ORIGINS` | backend | no | `http://localhost:3000` | Comma-separated |
+| `CORS_ALLOWED_ORIGINS` | backend | no | `http://localhost:3000` | Comma-separated origins or patterns; `*` allows any |
 | `APP_SEED_ENABLED` | backend | no | `true` in dev | Seeds the 6 demo users, reference data and sample indents. Ignored in prod (the seeders do not exist there). |
 | `APP_TIMEZONE` | backend | no | `Asia/Kolkata` | Business time zone of the indent date and time. **PROVISIONAL** (DEC-021). An unknown id stops startup. |
 | `ALLOW_DUPLICATE_ITEMS` | backend | no | `false` | Allow the same item twice in one indent. **PROVISIONAL** (DEC-009). |

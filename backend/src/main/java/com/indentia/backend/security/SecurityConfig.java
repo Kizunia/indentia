@@ -98,12 +98,12 @@ class SecurityConfig {
     @Bean
     CorsConfigurationSource corsConfigurationSource(CorsProperties properties) {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(properties.allowedOrigins());
+        config.setAllowedOriginPatterns(properties.allowedOrigins()); // patterns, so "*" allows any origin
         config.addAllowedMethod("*");
         config.addAllowedHeader("*");
         config.addExposedHeader("WWW-Authenticate");
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/api/**", config);
+        source.registerCorsConfiguration("/**", config);
         return source;
     }
 
