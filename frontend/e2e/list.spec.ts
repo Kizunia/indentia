@@ -35,6 +35,34 @@ test.describe("indent list (Admin sees everything)", () => {
     await expect(page.getByText("Indent creation date cannot be in the future.")).toBeVisible();
   });
 
+  test("rows per page is 10 by default, keeps filters and is remembered", async ({ page, context }) => {
+    const size = page.getByLabel("Rows per page");
+    await expect(size).toHaveValue("10");
+
+    await page.goto("/indents?status=DRAFT&page=2");
+    await size.selectOption("20");
+    const saved = async () => (await context.cookies()).find((c) => c.name === "indentia_page_size");
+    await expect.poll(async () => (await saved())?.value).toBe("20");
+    await expect(page).toHaveURL(/\/indents\?status=DRAFT$/);
+    await expect(size).toBeEnabled();
+    await expect(size).toHaveValue("20");
+
+    await page.goto("/indents");
+    await expect(size).toHaveValue("20");
+    await expect(page.getByText(/Showing 1–(1\d|20) of \d+/)).toBeVisible();
+
+    // The choice outlives the browser session.
+    const cookie = await saved();
+    expect(cookie?.expires).toBeGreaterThan(Date.now() / 1000 + 300 * 86400);
+  });
+
+  test("a page past the end goes to the last page", async ({ page }) => {
+    await page.goto("/indents?page=999");
+    await expect(page).not.toHaveURL(/page=999/);
+    await expect(page.getByText(/Showing \d+–\d+ of \d+/)).toBeVisible();
+    await expect(page.locator("tbody tr").first()).toBeVisible();
+  });
+
   test("expand a row to see its items", async ({ page }, info) => {
     await page.locator("tbody button[aria-expanded]").first().click();
     await expect(page.locator("tbody button[aria-expanded=true]")).toHaveCount(1);

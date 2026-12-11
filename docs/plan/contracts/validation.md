@@ -21,6 +21,7 @@
 | list ids | positive integers; `status` ∈ {DRAFT, SUBMITTED}; `createdBy` max 255 |
 | `date`, `dateFrom`, `dateTo` | valid dates; `dateFrom ≤ dateTo`. Future dates are rejected by the **list page** (message "Indent creation date cannot be in the future."), as in the prototype (change 09) |
 | `page` | integer ≥ 1; an out-of-range page returns no items, with the totals |
+| `size` | optional; 10, 20 or 50 (default 10), anything else is rejected ([ADR 0020](../../technical/adr/0020-selectable-page-size.md)) |
 | item search `q` | max 100; `field` ∈ {name, code} |
 | stock `itemIds` | 1..200 positive integers |
 

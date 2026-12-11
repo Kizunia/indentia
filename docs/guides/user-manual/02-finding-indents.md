@@ -1,6 +1,6 @@
 # 2. Finding indents
 
-**All Indents** is the home page. It shows 10 indents per page, newest first.
+**All Indents** is the home page. It shows 10 indents per page, newest first. To see more at once, choose 20 or 50 under **Rows per page** below the table; this browser remembers your choice.
 
 ![Indent list](screenshots/30-list-admin.png)
 

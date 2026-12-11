@@ -10,7 +10,7 @@ About 10 minutes. Adapted from the prototype's `docs/presentation/06-demo-and-qa
 ## Script A: the indent journey
 | Step | Do | Say |
 |---|---|---|
-| 1 | Open **All Indents**; use a filter, then **Clear filters** | "Search, six filters, 10 per page. The URL keeps the filters, so a link can be shared." |
+| 1 | Open **All Indents**; use a filter, then **Clear filters** | "Search, six filters, 10, 20 or 50 rows per page. The URL keeps the filters, so a link can be shared." |
 | 2 | Pick a date range | "One box for a day or a range; future days are disabled." |
 | 3 | **Items** on a row | "The lines open in place." |
 | 4 | **New Indent**; add two items | "Current stock shows as soon as you pick an item; it never changes the stock." (BR-04) |

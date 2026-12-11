@@ -76,8 +76,6 @@ export const submitSchema = z.strictObject({ version });
 export const versionQuerySchema = z.object({ version });
 
 // --- List / filters (FR-12, FR-13, FR-15)
-export const PAGE_SIZE = 10; // FR-15, confirmed
-
 const optionalId = (label: string) =>
   z.preprocess(emptyToUndefined, z.coerce.number({ error: `${label} is not valid.` }).int().positive().optional());
 

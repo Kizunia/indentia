@@ -21,7 +21,7 @@ All routes need a Bearer token ([auth](auth.md)). Errors are always a ProblemDet
 Rules: an indent outside the user's scope is `404 NOT_FOUND`; a visible one with a disallowed action is `403 FORBIDDEN`; a Submitted indent gives `409 NOT_EDITABLE` before `VERSION_CONFLICT`. Roles and scopes: [permissions](../product/rules/roles-and-permissions.md) (provisional).
 
 ## `GET /api/indents`
-Query (all optional, combined with AND): `search` (partial number, exact match listed first on page 1), `indentTypeId`, `departmentId`, `status` (`DRAFT` | `SUBMITTED`), `createdBy` (email), `date`, `dateFrom`, `dateTo`, `page` (from 1; 10 per page, newest first).
+Query (all optional, combined with AND): `search` (partial number, exact match listed first on page 1), `indentTypeId`, `departmentId`, `status` (`DRAFT` | `SUBMITTED`), `createdBy` (email), `date`, `dateFrom`, `dateTo`, `size` (10, 20 or 50; default 10, anything else is 400), `page` (from 1; newest first).
 ```json
 { "items": [ { "indentNumber": "IND-20261209-0001", "version": "2026-12-09T10:00:00.123456Z",
     "indentType": { "id": 1, "code": "GENERAL", "name": "General" },

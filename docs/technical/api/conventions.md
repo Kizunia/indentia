@@ -17,5 +17,5 @@
 | 404 | Resource not found |
 | 409 | Conflict (duplicate, wrong state) |
 
-- **Pagination:** `?page=1` (1-based, fixed page size 10), returning `{items, total, page, pageSize}`.
+- **Pagination:** `?page=1&size=20` (page is 1-based; size is 10, 20 or 50, default 10), returning `{items, total, page, pageSize}`.
 - **Errors:** always a ProblemDetail. See [error-handling](error-handling.md).
