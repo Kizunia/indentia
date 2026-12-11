@@ -8,7 +8,7 @@
 | NFR-07 | Reusable UI components | Frontend |
 | NFR-08 | Storage can be replaced without rewriting the UI | Layered backend, DTO boundary |
 | NFR-11 | Visible keyboard focus | Frontend |
-| NFR-12 | Self-contained | Superseded: now runs with MySQL in Docker Compose |
+| NFR-12 | Self-contained | Superseded: now runs with PostgreSQL 17 in Docker Compose |
 
 ## Added
 | ID | Requirement |

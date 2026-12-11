@@ -7,6 +7,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.ObjectPostProcessor;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -16,6 +17,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.header.HeaderWriterFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -40,10 +42,25 @@ class SecurityConfig {
             throws Exception {
         http.csrf(csrf -> csrf.disable())
                 .cors(Customizer.withDefaults())
+                // Write the security headers before the handler runs. The Excel export streams its body on
+                // another thread; with lazy header writing both threads touched the response headers at once.
+                .headers(headers -> headers.addObjectPostProcessor(new ObjectPostProcessor<HeaderWriterFilter>() {
+                    @Override
+                    public <O extends HeaderWriterFilter> O postProcess(O filter) {
+                        filter.setShouldWriteHeadersEagerly(true);
+                        return filter;
+                    }
+                }))
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .httpBasic(basic -> basic.disable())
                 .formLogin(form -> form.disable())
                 .authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.POST, "/api/auth/login")
+                        .permitAll()
+                        // Public so a developer can pick a user before having a session. The controller exists
+                        // only in the dev/test profiles; under prod these paths answer 404.
+                        .requestMatchers(HttpMethod.GET, "/api/dev/session")
+                        .permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/dev/session")
                         .permitAll()
                         .requestMatchers("/actuator/health", "/actuator/health/**")
                         .permitAll()
@@ -51,12 +68,8 @@ class SecurityConfig {
                         .permitAll()
                         .requestMatchers(API_DOCS_PATHS)
                         .permitAll()
-                        .requestMatchers("/api/admin/**", "/api/demo/admin")
+                        .requestMatchers("/api/admin/**")
                         .hasRole("ADMIN")
-                        .requestMatchers("/api/demo/approver")
-                        .hasAnyRole("APPROVER", "ADMIN")
-                        .requestMatchers("/api/demo/store")
-                        .hasAnyRole("STORE_KEEPER", "ADMIN")
                         .anyRequest()
                         .authenticated())
                 .oauth2ResourceServer(
@@ -85,12 +98,12 @@ class SecurityConfig {
     @Bean
     CorsConfigurationSource corsConfigurationSource(CorsProperties properties) {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(properties.allowedOrigins());
+        config.setAllowedOriginPatterns(properties.allowedOrigins()); // patterns, so "*" allows any origin
         config.addAllowedMethod("*");
         config.addAllowedHeader("*");
         config.addExposedHeader("WWW-Authenticate");
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/api/**", config);
+        source.registerCorsConfiguration("/**", config);
         return source;
     }
 

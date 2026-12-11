@@ -38,6 +38,10 @@ public class User {
     @Column(nullable = false)
     private boolean enabled = true;
 
+    /** Department of the user (V4); drives the "department" permission scope. Null when the user has none. */
+    @Column(name = "department_id")
+    private Long departmentId;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
@@ -51,10 +55,15 @@ public class User {
     }
 
     public User(String email, String passwordHash, String fullName, Role role) {
+        this(email, passwordHash, fullName, role, null);
+    }
+
+    public User(String email, String passwordHash, String fullName, Role role, Long departmentId) {
         this.email = email;
         this.passwordHash = passwordHash;
         this.fullName = fullName;
         this.role = role;
+        this.departmentId = departmentId;
     }
 
     public Long getId() {
@@ -79,6 +88,10 @@ public class User {
 
     public boolean isEnabled() {
         return enabled;
+    }
+
+    public Long getDepartmentId() {
+        return departmentId;
     }
 
     public Instant getCreatedAt() {

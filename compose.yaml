@@ -33,8 +33,47 @@ services:
       postgres:
         condition: service_healthy
 
-  # backend:  (Spring Boot) - to be added
-  # frontend: (Next.js)     - to be added
+  # The application itself runs only with the "app" profile: docker compose --profile app up --build
+  # The backend uses the dev profile (seeded demo users and sample indents). For production see docs/technical/infrastructure/deployment.md.
+  backend:
+    profiles: ["app"]
+    build: ./backend
+    container_name: indentia-backend
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DOCKER_COMPOSE_ENABLED: "false" # compose already started PostgreSQL
+      DB_URL: jdbc:postgresql://postgres:5432/indentia
+      DB_USERNAME: indentia_app
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      JWT_EXPIRY_MINUTES: ${JWT_EXPIRY_MINUTES:-60}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+      APP_SEED_ENABLED: ${APP_SEED_ENABLED:-true}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Kolkata}
+      ALLOW_DUPLICATE_ITEMS: ${ALLOW_DUPLICATE_ITEMS:-false}
+      INDENT_NUMBER_PREFIX: ${INDENT_NUMBER_PREFIX:-IND-}
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    profiles: ["app"]
+    build: ./frontend
+    container_name: indentia-frontend
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8080
+      # Production build: the dev auto sign-in must stay off (the server refuses to start otherwise). Sign in at /login.
+      INDENTIA_DEV_AUTO_LOGIN: "false"
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false} # true behind HTTPS
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
 
 volumes:
   indentia_postgres_data:

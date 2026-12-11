@@ -3,7 +3,7 @@
 Source: [Organize Indent System SRS v2.0.docx](Organize%20Indent%20System%20SRS%20v2.0.docx), dated 2026-12-05.
 
 ## Context
-SRS v2.0 describes a **Next.js prototype with JSON-file storage** (repository `Kizunia/indent-edi`, commit f447bbe). Indentia rebuilds the backend in **Spring Boot and MySQL**. The SRS defines *what* the system must do; the prototype's implementation choices (JSON files, no server-side rule checks) are not requirements.
+SRS v2.0 describes a **Next.js prototype with JSON-file storage** (repository `Kizunia/indent-edi`, commit f447bbe). Indentia rebuilds the backend in **Spring Boot and PostgreSQL 17**. The SRS defines *what* the system must do; the prototype's implementation choices (JSON files, no server-side rule checks) are not requirements.
 
 ## Section map
 | SRS § | Topic | Where it lives here |

@@ -6,7 +6,7 @@ How Indentia is built and run.
 |---|---|
 | [architecture/](architecture/) | System overview, stack, backend structure, coupling rules, request lifecycle |
 | [security/](security/) | Authentication, JWT, authorization, adding roles |
-| [database/](database/) | MySQL setup, Flyway migrations, naming, table schemas |
+| [database/](database/) | PostgreSQL setup, Flyway migrations, naming, table schemas |
 | [api/](api/) | Conventions, error format, endpoint references |
 | [configuration/](configuration/) | Environment variables and application properties |
 | [infrastructure/](infrastructure/) | Docker Compose, deployment |

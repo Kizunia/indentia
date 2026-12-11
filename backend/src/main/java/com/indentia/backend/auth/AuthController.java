@@ -3,8 +3,6 @@ package com.indentia.backend.auth;
 import jakarta.validation.Valid;
 
 import org.springframework.http.ProblemDetail;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -13,9 +11,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.indentia.backend.auth.dto.LoginRequest;
 import com.indentia.backend.auth.dto.TokenResponse;
+import com.indentia.backend.security.CurrentUser;
 import com.indentia.backend.user.dto.UserResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -56,7 +56,7 @@ class AuthController {
             description = "Missing or invalid token",
             content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
     @GetMapping("/me")
-    UserResponse me(@AuthenticationPrincipal Jwt jwt) {
-        return authService.currentUser(jwt.getSubject());
+    UserResponse me(@Parameter(hidden = true) CurrentUser currentUser) {
+        return authService.currentUser(currentUser.email());
     }
 }

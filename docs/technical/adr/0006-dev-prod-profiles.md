@@ -7,7 +7,7 @@ Running locally needed manual steps (start compose, then the app). Demo seeding 
 
 ## Decision
 - Configuration moves from `.properties` to YAML: `application.yml`, `application-dev.yml`, `application-prod.yml`, `application-test.yml`.
-- `dev` is the default profile. It uses `spring-boot-docker-compose` to start MySQL from `compose.yaml` (start-only lifecycle) and DevTools for automatic restart. Both are optional dependencies that are excluded from the jar.
+- `dev` is the default profile. It uses `spring-boot-docker-compose` to start PostgreSQL from `compose.yaml` (start-only lifecycle) and DevTools for automatic restart. Both are optional dependencies that are excluded from the jar.
 - `prod` requires explicit connection variables and disables seeding.
 - `DemoUserSeeder` is also limited to `@Profile({"dev","test"})`.
 

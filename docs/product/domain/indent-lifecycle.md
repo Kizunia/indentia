@@ -14,8 +14,10 @@ stateDiagram-v2
 
 | Status | Set by | Editable | Notes |
 |---|---|---|---|
-| Draft | User | Item fields only | Purpose, quantity, required date, unit |
+| Draft | User | Item fields and Remark | Purpose, quantity, required date, unit, department |
 | Submitted | User | No | End of the Indentia flow today |
 | Pending Approval, Approved, Rejected, Cancelled | Not set by anything yet | No | Placeholders until the approval contract is defined |
 
 The status list is **provisional**. See [open decisions](../decisions/open-decisions.md).
+
+**Save & Submit** creates the Draft and submits it in one transaction. A failed submit leaves nothing behind.

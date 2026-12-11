@@ -8,12 +8,19 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 /** Adapts a {@link User} to Spring Security's {@link UserDetails}. */
-public record AppUserPrincipal(Long id, String email, String passwordHash, Role role, boolean enabled)
+public record AppUserPrincipal(
+        Long id, String email, String fullName, String passwordHash, Role role, Long departmentId, boolean enabled)
         implements UserDetails {
 
     static AppUserPrincipal from(User user) {
         return new AppUserPrincipal(
-                user.getId(), user.getEmail(), user.getPasswordHash(), user.getRole(), user.isEnabled());
+                user.getId(),
+                user.getEmail(),
+                user.getFullName(),
+                user.getPasswordHash(),
+                user.getRole(),
+                user.getDepartmentId(),
+                user.isEnabled());
     }
 
     @Override

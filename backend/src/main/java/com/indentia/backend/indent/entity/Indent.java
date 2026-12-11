@@ -3,6 +3,7 @@ package com.indentia.backend.indent.entity;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -20,11 +21,12 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
 import org.hibernate.Hibernate;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
 import com.indentia.backend.indent.enums.IndentStatus;
 
@@ -64,13 +66,14 @@ public class Indent {
     private IndentStatus status = IndentStatus.DRAFT;
 
     @OneToMany(mappedBy = "indent", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("id ASC")
     private List<IndentDetail> details = new ArrayList<>();
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    @UpdateTimestamp
+    /** Also the optimistic-lock version token (ADR 0010); written only through {@link #markUpdated(Instant)}. */
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
@@ -180,6 +183,26 @@ public class Indent {
 
     public Instant getUpdatedAt() {
         return updatedAt;
+    }
+
+    /**
+     * Touches the header: {@code updated_at} becomes {@code now} cut to microseconds (the column's precision), and
+     * is guaranteed to be later than before so the version token changes on every write, even within one tick.
+     */
+    public void markUpdated(Instant now) {
+        Instant candidate = now.truncatedTo(ChronoUnit.MICROS);
+        if (updatedAt != null && !candidate.isAfter(updatedAt)) {
+            candidate = updatedAt.plus(1, ChronoUnit.MICROS);
+        }
+        this.updatedAt = candidate;
+    }
+
+    /** Safety net for code that saves a new indent without touching it first (for example the seeders). */
+    @PrePersist
+    void initUpdatedAt() {
+        if (updatedAt == null) {
+            updatedAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
+        }
     }
 
     @Override

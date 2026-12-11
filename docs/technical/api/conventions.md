@@ -17,5 +17,5 @@
 | 404 | Resource not found |
 | 409 | Conflict (duplicate, wrong state) |
 
-- **Pagination (planned):** `?page=0&size=10&sort=createdAt,desc`, returning Spring `Page`-style metadata.
+- **Pagination:** `?page=1` (1-based, fixed page size 10), returning `{items, total, page, pageSize}`.
 - **Errors:** always a ProblemDetail. See [error-handling](error-handling.md).
